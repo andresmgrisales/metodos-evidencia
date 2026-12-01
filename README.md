@@ -71,3 +71,9 @@ Para crear un análisis o una lectura nueva:
 5. Agregar la tarjeta en su colección dentro de `index.html` (y en «Destacados de la semana», si corresponde), añadir la dirección a `sitemap.xml` y ejecutar `herramientas/prerender.py`.
 
 Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de `index.html` y en la barra lateral de cada publicación y de la plantilla, que tienen los mismos cinco enlaces.
+
+### Radar científico · Lectura 03 · 1 de diciembre de 2026
+
+- Se publica `articulos/exposicion-persuasion-digital.html`, «¿Qué pesa más en la persuasión digital: qué tan convincente es un mensaje o cuántas personas lo ven?», sobre Tappin (2026), *Nature Human Behaviour*, DOI 10.1038/s41562-026-02644-9. Es la primera lectura del área «Ciencia y sociedad».
+- Aprobación editorial del 1 de diciembre de 2026, registrada en la agenda privada (lista del 1 de diciembre, candidato 3).
+- La tarjeta aparece primera en el Radar con el rótulo «Nuevo», y la Lectura 02 deja de llevarlo. «Destacados de la semana» muestra la nueva lectura en el lugar del Radar. La página usa la plantilla común y se agregó al `sitemap.xml`.
