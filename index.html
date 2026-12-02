@@ -452,6 +452,23 @@
 
 /* Enlaces con aspecto de botón (auditoría 26/11/2026) */
 a.btn{text-decoration:none!important}
+
+/* Experimento #004 · tamaño de muestra */
+.ss-step{margin:16px 0 8px}
+.ss-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.ss-switch .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 14px;font-size:15px;gap:2px;height:auto}
+.ss-switch .btn small{font-size:12px;font-weight:500;opacity:.85}
+.ss-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ss-formula{font-size:14px!important;line-height:1.7;overflow-wrap:anywhere}
+#ssCurve{margin:12px 0}
+.ss-have{margin-top:18px;padding:14px 16px;border:1px dashed #b8d6d1;border-radius:13px;background:#fbfdfd}
+.ss-mde{margin:8px 0 0}
+.ss-warning{margin-top:18px;padding:14px 16px;border-left:4px solid #c47a2c;background:#fdf6ee;border-radius:8px;font-size:14px;line-height:1.6}
+#experimentoTamano .method-controls{display:grid;grid-template-columns:1fr;gap:16px}
+#experimentoTamano .method-takeaway strong{display:inline}
+#experimentoTamano .control-row strong{font-size:17px}
+@media(min-width:900px){#experimentoTamano .method-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px}}
+@media(max-width:520px){.ss-switch{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -690,23 +707,137 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
 
   // Experimenta (26/11/2026): colección de tarjetas; cada experimento abre su propia vista
   // (?seccion=laboratorio&experimento=<id>). Los simuladores conservan su lógica original.
-  const experiments034 = {"muestra": {"tag": "EXPERIMENTO #001 · MUESTREO", "title": "¿Cómo influye el tamaño de muestra en la precisión?", "summary": "Margen de error de una proporción según el tamaño de la muestra.", "meta": "Simulador · Muestreo aleatorio simple", "intro": ["Cuando una encuesta informa que el 52 % de las personas prefiere una opción, ese porcentaje proviene de una muestra y no de toda la población. Otra muestra del mismo tamaño daría un resultado algo distinto. El margen de error resume cuánto puede variar la estimación solo por el azar del muestreo: cuanto mayor es la muestra, menor es esa variación. La ganancia, sin embargo, no es proporcional. Para reducir el margen a la mitad hay que cuadruplicar la muestra, porque el error depende de la raíz cuadrada de n. La proporción también influye: el margen es mayor cuando se acerca al 50 %.", "En el simulador se modifican el tamaño de muestra y la proporción esperada, y se observa cómo cambian el margen de error al 95 % y el intervalo ilustrativo. Una comparación útil es n = 100 frente a n = 400."], "more": ""}, "ipc": {"tag": "EXPERIMENTO #002 · IPC", "title": "¿Cuánto representa hoy un valor de 2021?", "summary": "Actualización de un monto de diciembre de 2021 con el IPC.", "meta": "Simulador · IPC Colombia · Datos DANE", "intro": ["Un billete de 100.000 pesos conserva su valor nominal con el paso del tiempo, pero no su poder de compra. El índice de precios al consumidor (IPC), que publica el DANE, mide cómo cambia el costo de una canasta representativa de bienes y servicios de los hogares. Con ese índice, un monto de una fecha puede expresarse en pesos de otra: si los precios subieron 30 %, se necesitan 130.000 pesos para comprar lo que antes costaba 100.000. Esta actualización permite comparar salarios, arriendos o presupuestos de distintos años sin confundir aumentos nominales con aumentos reales.", "En el simulador se elige un valor de diciembre de 2021 y un periodo posterior. El resultado muestra el monto equivalente y la variación acumulada de precios, calculados con el índice nacional reconstruido a partir de las cifras oficiales del DANE."], "more": ""}, "significancia": {"tag": "EXPERIMENTO #003 · INFERENCIA", "title": "¿Significativo significa importante?", "summary": "Valor p, tamaño del efecto e intervalo de confianza en dos grupos hipotéticos.", "meta": "Simulador · Datos hipotéticos", "intro": ["El valor p indica qué tan compatibles son los datos con la hipótesis de que no existe diferencia. Un valor menor que 0,05 señala que una diferencia como la observada sería poco frecuente si no hubiera efecto, pero no dice que esa diferencia sea grande ni que tenga consecuencias prácticas. Con muestras muy grandes, diferencias mínimas resultan significativas; con muestras pequeñas, diferencias relevantes pueden no serlo. Por eso conviene mirar también el tamaño del efecto, el intervalo de confianza y un umbral de relevancia definido antes de ver los resultados.", "En el simulador se comparan dos grupos hipotéticos. Se ajustan los participantes por grupo, la diferencia de medias y la diferencia mínima relevante, y se observan el valor p, el efecto estandarizado d y el intervalo de confianza del 95 %."], "more": "<p class=\"xp-more\"><button class=\"linkbtn\" data-article=\"metodo\">Leer la lectura completa sobre significancia →</button></p>"}};
+  const experiments034 = {"muestra": {"tag": "EXPERIMENTO #001 · MUESTREO", "title": "¿Cómo influye el tamaño de muestra en la precisión?", "summary": "Margen de error de una proporción según el tamaño de la muestra.", "meta": "Simulador · Muestreo aleatorio simple", "intro": ["Cuando una encuesta informa que el 52 % de las personas prefiere una opción, ese porcentaje proviene de una muestra y no de toda la población. Otra muestra del mismo tamaño daría un resultado algo distinto. El margen de error resume cuánto puede variar la estimación solo por el azar del muestreo: cuanto mayor es la muestra, menor es esa variación. La ganancia, sin embargo, no es proporcional. Para reducir el margen a la mitad hay que cuadruplicar la muestra, porque el error depende de la raíz cuadrada de n. La proporción también influye: el margen es mayor cuando se acerca al 50 %.", "En el simulador se modifican el tamaño de muestra y la proporción esperada, y se observa cómo cambian el margen de error al 95 % y el intervalo ilustrativo. Una comparación útil es n = 100 frente a n = 400."], "more": "<p class=\"xp-more\"><a class=\"linkbtn\" href=\"?seccion=laboratorio&amp;experimento=tamano\">Calcular el tamaño de muestra de un estudio: experimento #004 →</a></p>"}, "ipc": {"tag": "EXPERIMENTO #002 · IPC", "title": "¿Cuánto representa hoy un valor de 2021?", "summary": "Actualización de un monto de diciembre de 2021 con el IPC.", "meta": "Simulador · IPC Colombia · Datos DANE", "intro": ["Un billete de 100.000 pesos conserva su valor nominal con el paso del tiempo, pero no su poder de compra. El índice de precios al consumidor (IPC), que publica el DANE, mide cómo cambia el costo de una canasta representativa de bienes y servicios de los hogares. Con ese índice, un monto de una fecha puede expresarse en pesos de otra: si los precios subieron 30 %, se necesitan 130.000 pesos para comprar lo que antes costaba 100.000. Esta actualización permite comparar salarios, arriendos o presupuestos de distintos años sin confundir aumentos nominales con aumentos reales.", "En el simulador se elige un valor de diciembre de 2021 y un periodo posterior. El resultado muestra el monto equivalente y la variación acumulada de precios, calculados con el índice nacional reconstruido a partir de las cifras oficiales del DANE."], "more": ""}, "significancia": {"tag": "EXPERIMENTO #003 · INFERENCIA", "title": "¿Significativo significa importante?", "summary": "Valor p, tamaño del efecto e intervalo de confianza en dos grupos hipotéticos.", "meta": "Simulador · Datos hipotéticos", "intro": ["El valor p indica qué tan compatibles son los datos con la hipótesis de que no existe diferencia. Un valor menor que 0,05 señala que una diferencia como la observada sería poco frecuente si no hubiera efecto, pero no dice que esa diferencia sea grande ni que tenga consecuencias prácticas. Con muestras muy grandes, diferencias mínimas resultan significativas; con muestras pequeñas, diferencias relevantes pueden no serlo. Por eso conviene mirar también el tamaño del efecto, el intervalo de confianza y un umbral de relevancia definido antes de ver los resultados.", "En el simulador se comparan dos grupos hipotéticos. Se ajustan los participantes por grupo, la diferencia de medias y la diferencia mínima relevante, y se observan el valor p, el efecto estandarizado d y el intervalo de confianza del 95 %."], "more": "<p class=\"xp-more\"><button class=\"linkbtn\" data-article=\"metodo\">Leer la lectura completa sobre significancia →</button></p><p class=\"xp-more\"><a class=\"linkbtn\" href=\"?seccion=laboratorio&amp;experimento=tamano\">¿Cuántos participantes se necesitan para detectar esa diferencia? Experimento #004 →</a></p>"}, "tamano": {"tag": "EXPERIMENTO #004 · DISEÑO DE ESTUDIOS", "title": "¿Cuántos datos necesito para mi estudio?", "summary": "Tamaño de muestra por precisión, para estimar, y por potencia, para comparar dos grupos.", "meta": "Simulador · Diseño de estudios", "nuevo": true, "intro": ["Antes de recoger datos conviene decidir cuántos se necesitan, y la respuesta depende del objetivo. Si se quiere estimar un valor, como el porcentaje de estudiantes que trabaja, el tamaño se calcula por precisión: qué margen de error se acepta. Si se quiere comparar grupos, como dos métodos de enseñanza, se calcula con un análisis de potencia: la probabilidad de detectar una diferencia si realmente existe. En ambos casos, la decisión clave no es el número final, sino lo que se fija antes: el margen aceptable o la diferencia mínima que vale la pena detectar.", "En el simulador se elige primero el objetivo y luego se ajustan los supuestos. El resultado muestra la muestra necesaria, ajustada por no respuesta o abandono; la curva de potencia, y qué diferencia puede detectarse con una muestra ya disponible."], "more": ""}};
+  // Experimento #004 · ¿Cuántos datos necesito? (2/12/2026)
+  // Ruta A: tamaño por precisión para estimar una proporción (con población finita y no respuesta).
+  // Ruta B: tamaño por potencia para comparar dos medias independientes (prueba t bilateral,
+  // aproximación normal con corrección de Guenther, cercana a G*Power), curva de potencia y
+  // análisis de sensibilidad («ya tengo mi muestra»).
+  const ss034 = {route:'estimar', p:50, e:5, conf:0.95, N:'', r:0, d:0.5, alpha:0.05, power:0.8, att:0, nHave:30};
+  const ssNum = (x, dec=0) => Number(x).toLocaleString('es-CO', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  function ssCdf(x){ const t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2); const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2); return x>=0?(1+y)/2:(1-y)/2; }
+  function ssInv(p){ const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],
+    b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+    c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+    d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416], pl=0.02425;
+    if(p<pl){const q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+    if(p>1-pl){const q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+    const q=p-0.5, r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function ssEstimate(){
+    const p=ss034.p/100, e=ss034.e/100, z=ssInv(1-(1-ss034.conf)/2), N=Number(ss034.N);
+    const n0=z*z*p*(1-p)/(e*e), finite=N>0, n=finite? n0/(1+(n0-1)/N) : n0;
+    const need=Math.ceil(n-1e-9), contact=Math.ceil(need/(1-ss034.r/100)-1e-9);
+    return {p, e, z, N, n0, finite, need, contact};
+  }
+  function ssCompare(){
+    const za=ssInv(1-ss034.alpha/2), zb=ssInv(ss034.power), d=ss034.d, corr=za*za/4;
+    const perGroup=Math.ceil(2*(za+zb)*(za+zb)/(d*d)+corr-1e-9), recruit=Math.ceil(perGroup/(1-ss034.att/100)-1e-9);
+    const powerAt=n=>n<=corr?0:ssCdf(Math.sqrt((n-corr)*d*d/2)-za);
+    const mde=ss034.nHave>corr?(za+zb)*Math.sqrt(2/(ss034.nHave-corr)):NaN;
+    return {za, zb, d, perGroup, recruit, powerAt, mde};
+  }
+  function ssCurve(c){
+    const W=640, H=230, L=46, R=16, T=14, B=40, xmax=Math.max(40, Math.ceil(c.perGroup*2/10)*10);
+    const X=n=>L+(W-L-R)*n/xmax, Y=v=>T+(H-T-B)*(1-v);
+    let pts=''; for(let i=0;i<=80;i++){const n=xmax*i/80; pts+=`${X(n).toFixed(1)},${Y(c.powerAt(n)).toFixed(1)} `;}
+    const yt=[0,0.5,1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e1e7ef"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5a6b7d">${ssNum(v*100)} %</text>`).join('');
+    const xt=[0,xmax/2,xmax].map(n=>`<text x="${X(n)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="#5a6b7d">${ssNum(n)}</text>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de potencia: probabilidad de detectar d = ${ssNum(c.d,2)} según el número de personas por grupo" style="width:100%;height:auto;display:block">${yt}${xt}
+      <text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="#5a6b7d">Personas por grupo</text>
+      <line x1="${L}" x2="${W-R}" y1="${Y(ss034.power)}" y2="${Y(ss034.power)}" stroke="#c47a2c" stroke-dasharray="5 4"/><text x="${W-R}" y="${Y(ss034.power)-6}" text-anchor="end" font-size="12" fill="#a4621f">Potencia deseada ${ssNum(ss034.power*100)} %</text>
+      <polyline points="${pts}" fill="none" stroke="#0b8c89" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="${X(c.perGroup)}" x2="${X(c.perGroup)}" y1="${Y(0)}" y2="${Y(c.powerAt(c.perGroup))}" stroke="#123e5d" stroke-dasharray="3 3"/><circle cx="${X(c.perGroup)}" cy="${Y(c.powerAt(c.perGroup))}" r="5" fill="#123e5d"/>
+      <text x="${Math.min(X(c.perGroup)+8,W-R-70)}" y="${Y(0)-8}" font-size="12" fill="#123e5d">n = ${ssNum(c.perGroup)}</text></svg>`;
+  }
+  function ssEstimateText(a){
+    const fpc=a.finite?`<br>Con una población de ${ssNum(a.N)}: n = n₀ / [1 + (n₀ − 1) / N] = ${ssNum(a.need)}`:'';
+    return {need:ssNum(a.need), contact:ssNum(a.contact),
+      formula:`n₀ = z² · p (1 − p) / e² = ${ssNum(a.z,2)}² × ${ssNum(a.p,2)} × ${ssNum(1-a.p,2)} / ${ssNum(a.e,3)}² = ${ssNum(a.n0,1)}${a.finite?'':` → se redondea hacia arriba: ${ssNum(a.need)}`}${fpc}`,
+      take:`Se necesitan <strong>${ssNum(a.need)} respuestas válidas</strong>. ${ss034.r>0?`Si se espera que no responda el ${ssNum(ss034.r)} % de las personas, hay que contactar a <strong>${ssNum(a.contact)}</strong>.`:'Si se espera que algunas personas no respondan, ajuste la no respuesta para saber a cuántas contactar.'}`};
+  }
+  function ssCompareText(c){
+    return {perGroup:ssNum(c.perGroup), total:ssNum(c.perGroup*2), recruit:ssNum(c.recruit*2),
+      take:`Para detectar una diferencia de d = ${ssNum(c.d,2)} con potencia de ${ssNum(ss034.power*100)} % y α = ${ssNum(ss034.alpha,2)} se necesitan <strong>${ssNum(c.perGroup)} personas por grupo</strong> (${ssNum(c.perGroup*2)} en total).${ss034.att>0?` Con ${ssNum(ss034.att)} % de abandono conviene reclutar <strong>${ssNum(c.recruit)} por grupo</strong> (${ssNum(c.recruit*2)} en total).`:''}`,
+      mde:Number.isFinite(c.mde)?`Con <strong>${ssNum(ss034.nHave)} personas por grupo</strong> solo es posible detectar, con potencia de ${ssNum(ss034.power*100)} %, diferencias de <strong>d ≥ ${ssNum(c.mde,2)}</strong>. Diferencias menores pueden existir y pasar inadvertidas.`:'Aumente el número de personas por grupo.'};
+  }
+  function sampleSize034(){
+    const a=ssEstimate(), at=ssEstimateText(a), c=ssCompare(), ct=ssCompareText(c), est=ss034.route==='estimar';
+    const opt=(vals,cur,lab)=>vals.map(v=>`<option value="${v}" ${v===cur?'selected':''}>${lab(v)}</option>`).join('');
+    return `<section class="card ss-card" id="experimentoTamano"><div class="tag">SIMULADOR</div>
+<p class="ss-step"><strong>1. ¿Qué quiere hacer su estudio?</strong></p>
+<div class="ss-switch" role="group" aria-label="Objetivo del estudio"><button type="button" class="btn ${est?'':'ghost'} mini" data-ss-route="estimar" aria-pressed="${est}">Estimar un valor<small>Encuestas y estudios descriptivos</small></button><button type="button" class="btn ${est?'ghost':''} mini" data-ss-route="comparar" aria-pressed="${!est}">Comparar dos grupos<small>Por ejemplo, tratamiento y control</small></button></div>
+<div id="ssEstimar" ${est?'':'hidden'}>
+<p class="ss-step"><strong>2. Supuestos para estimar un porcentaje</strong></p>
+<div class="method-grid"><div class="method-controls">
+<div><div class="control-row"><label class="label" for="ssP">Porcentaje esperado (p)</label><strong id="ssPValue">${ssNum(ss034.p)} %</strong></div><input class="slider" type="range" id="ssP" min="5" max="95" step="1" value="${ss034.p}"><div class="small muted">Si no se conoce, use 50 %: es el caso que exige más muestra.</div></div>
+<div><div class="control-row"><label class="label" for="ssE">Margen de error aceptable (e)</label><strong id="ssEValue">± ${ssNum(ss034.e,ss034.e%1?1:0)} puntos</strong></div><input class="slider" type="range" id="ssE" min="1" max="10" step="0.5" value="${ss034.e}"></div>
+<div><label class="label" for="ssConf">Nivel de confianza</label><select class="field" id="ssConf">${opt([0.9,0.95,0.99],ss034.conf,v=>ssNum(v*100)+' %')}</select></div>
+<div><label class="label" for="ssN">Tamaño de la población (opcional)</label><input class="field" type="number" inputmode="numeric" min="1" step="1" id="ssN" value="${ss034.N}" placeholder="Muy grande o desconocida"><div class="small muted">Por ejemplo, los estudiantes de una facultad. Déjelo vacío si la población es muy grande.</div></div>
+<div><div class="control-row"><label class="label" for="ssR">No respuesta esperada</label><strong id="ssRValue">${ssNum(ss034.r)} %</strong></div><input class="slider" type="range" id="ssR" min="0" max="50" step="5" value="${ss034.r}"></div>
+</div><div>
+<div class="method-metrics ss-metrics" style="margin-top:0"><div class="method-metric"><div class="overline">MUESTRA NECESARIA</div><div class="num" id="ssNeed">${at.need}</div><div class="support">Respuestas válidas</div></div><div class="method-metric"><div class="overline">PERSONAS A CONTACTAR</div><div class="num" id="ssContact">${at.contact}</div><div class="support">Ajustado por no respuesta</div></div></div>
+<div class="formula ss-formula" id="ssFormula">${at.formula}</div>
+<div class="method-takeaway" aria-live="polite"><p id="ssTakeA" style="margin:0">${at.take}</p></div>
+<p class="small muted">Supuestos: muestreo aleatorio simple y aproximación normal. No incluye el efecto de diseño de muestreos por conglomerados o estratos, que suele aumentar la muestra necesaria.</p>
+</div></div></div>
+<div id="ssComparar" ${est?'hidden':''}>
+<p class="ss-step"><strong>2. Supuestos para comparar dos medias</strong></p>
+<div class="method-grid"><div class="method-controls">
+<div><div class="control-row"><label class="label" for="ssD">Diferencia mínima relevante (d)</label><strong id="ssDValue">${ssNum(ss034.d,2)}</strong></div><input class="slider" type="range" id="ssD" min="0.1" max="1.5" step="0.05" value="${ss034.d}"><div class="small muted">d = diferencia que importa ÷ desviación estándar. Por ejemplo, 5 puntos en una escala con desviación estándar de 10 dan d = 0,5. Conviene tomarla de estudios previos o de un piloto.</div></div>
+<div><label class="label" for="ssAlpha">Nivel de significancia (α, bilateral)</label><select class="field" id="ssAlpha">${opt([0.1,0.05,0.01],ss034.alpha,v=>ssNum(v,2))}</select></div>
+<div><label class="label" for="ssPower">Potencia deseada</label><select class="field" id="ssPower">${opt([0.8,0.9,0.95],ss034.power,v=>ssNum(v*100)+' %')}</select></div>
+<div><div class="control-row"><label class="label" for="ssAtt">Abandono esperado</label><strong id="ssAttValue">${ssNum(ss034.att)} %</strong></div><input class="slider" type="range" id="ssAtt" min="0" max="40" step="5" value="${ss034.att}"></div>
+</div><div>
+<div class="method-metrics ss-metrics" style="margin-top:0"><div class="method-metric"><div class="overline">POR GRUPO</div><div class="num" id="ssPerGroup">${ct.perGroup}</div><div class="support">Personas necesarias</div></div><div class="method-metric"><div class="overline">TOTAL A RECLUTAR</div><div class="num" id="ssRecruit">${ct.recruit}</div><div class="support">Ajustado por abandono</div></div></div>
+<div id="ssCurve">${ssCurve(c)}</div>
+<div class="method-takeaway" aria-live="polite"><p id="ssTakeB" style="margin:0">${ct.take}</p></div>
+</div></div>
+<div class="ss-have"><p class="ss-step"><strong>¿Ya tiene su muestra?</strong> Vea qué diferencia puede detectar con ella.</p>
+<div class="control-row"><label class="label" for="ssHave">Personas por grupo disponibles</label><strong id="ssHaveValue">${ssNum(ss034.nHave)}</strong></div><input class="slider" type="range" id="ssHave" min="5" max="500" step="1" value="${ss034.nHave}">
+<p id="ssMde" class="ss-mde">${ct.mde}</p></div>
+<p class="small muted">Supuestos: dos grupos independientes del mismo tamaño, prueba t bilateral y varianzas iguales. Se usa una aproximación normal con corrección de Guenther, cuyos resultados son muy cercanos a los de G*Power.</p></div>
+<div class="ss-warning"><strong>La potencia se calcula antes, no después.</strong> Calcularla con el efecto observado una vez terminado el estudio («potencia observada») no aporta información nueva: depende directamente del valor p. Para interpretar un resultado sirven el intervalo de confianza y la diferencia mínima relevante, como en el <a href="?seccion=laboratorio&amp;experimento=significancia">experimento #003</a>.</div>
+</section>`;
+  }
+  function ssRefresh(){
+    if(!document.getElementById('experimentoTamano')) return;
+    const set=(id,v,html)=>{const e=document.getElementById(id); if(e){ if(html) e.innerHTML=v; else e.textContent=v; }};
+    const a=ssEstimate(), at=ssEstimateText(a), c=ssCompare(), ct=ssCompareText(c);
+    set('ssPValue',`${ssNum(ss034.p)} %`); set('ssEValue',`± ${ssNum(ss034.e,ss034.e%1?1:0)} puntos`); set('ssRValue',`${ssNum(ss034.r)} %`);
+    set('ssNeed',at.need); set('ssContact',at.contact); set('ssFormula',at.formula,true); set('ssTakeA',at.take,true);
+    set('ssDValue',ssNum(ss034.d,2)); set('ssAttValue',`${ssNum(ss034.att)} %`); set('ssHaveValue',ssNum(ss034.nHave));
+    set('ssPerGroup',ct.perGroup); set('ssRecruit',ct.recruit); set('ssCurve',ssCurve(c),true); set('ssTakeB',ct.take,true); set('ssMde',ct.mde,true);
+  }
+  const ssFields={ssP:'p', ssE:'e', ssConf:'conf', ssR:'r', ssD:'d', ssAlpha:'alpha', ssPower:'power', ssAtt:'att', ssHave:'nHave'};
+  function ssOnChange(e){
+    const id=e.target && e.target.id; if(!id) return;
+    if(ssFields[id]){ ss034[ssFields[id]]=Number(e.target.value); ssRefresh(); }
+    else if(id==='ssN'){ const v=Math.floor(Number(e.target.value)); ss034.N=(Number.isFinite(v)&&v>0)?String(v):''; ssRefresh(); }
+  }
+  document.addEventListener('input', ssOnChange);
+  document.addEventListener('change', ssOnChange);
+  document.addEventListener('click', function(e){
+    const b=e.target.closest('[data-ss-route]'); if(!b) return;
+    ss034.route=b.dataset.ssRoute; const est=ss034.route==='estimar';
+    document.querySelectorAll('[data-ss-route]').forEach(x=>{const on=x.dataset.ssRoute===ss034.route; x.setAttribute('aria-pressed',String(on)); x.classList.toggle('ghost',!on);});
+    const A=document.getElementById('ssEstimar'), B=document.getElementById('ssComparar'); if(A) A.hidden=!est; if(B) B.hidden=est;
+  });
   function experimentSims034(){
     const cards = laboratory().match(/<section class="card">[\s\S]*?<\/section>/g) || [];
     const strip = html => html.replace(/<div class="tag">[\s\S]*?<\/div><h3>[\s\S]*?<\/h3>/, '<div class="tag">SIMULADOR</div>');
-    return {muestra: strip(cards[0]||''), ipc: strip(cards[1]||''), significancia: methodWidget()};
+    return {muestra: strip(cards[0]||''), ipc: strip(cards[1]||''), significancia: methodWidget(), tamano: sampleSize034()};
   }
   function experimentCatalog034(){
     return '<div class="page-head"><div class="eyebrow">SIMULACIONES Y EXPLORACIÓN</div><h1>Experimenta</h1><p>Experiencias breves para observar cómo cambian los resultados cuando se modifican parámetros.</p></div>'
       + '<div class="me033-grid xp-grid">' + Object.entries(experiments034).map(([id,x]) =>
-        `<a class="me033-card" href="?seccion=laboratorio&amp;experimento=${id}"><span class="me033-small">${x.tag}</span><strong>${x.title}</strong><p>${x.summary}</p><span class="me033-meta">${x.meta}</span><span class="me033-link">Abrir experimento →</span></a>`).join('') + '</div>';
+        `<a class="me033-card" href="?seccion=laboratorio&amp;experimento=${id}"><span class="me033-small">${x.nuevo?'NUEVO · ':''}${x.tag}</span><strong>${x.title}</strong><p>${x.summary}</p><span class="me033-meta">${x.meta}</span><span class="me033-link">Abrir experimento →</span></a>`).join('') + '</div>';
   }
   function experimentDetail034(id){
     const x = experiments034[id];
     return `<a class="me033-back" href="?seccion=laboratorio">← Volver a Experimenta</a>`
       + `<div class="page-head"><div class="eyebrow">EXPERIMENTA · ${x.tag}</div><h1>${x.title}</h1></div>`
       + `<div class="xp-intro">${x.intro.map(p => `<p>${p}</p>`).join('')}${x.more}</div>`
-      + `<div class="xp-sim${id==='significancia'?' xp-wide':''}">${experimentSims034()[id]}</div>`;
+      + `<div class="xp-sim${id==='significancia'||id==='tamano'?' xp-wide':''}">${experimentSims034()[id]}</div>`;
   }
   templates.laboratorio = function(){ return state.experiment ? experimentDetail034(state.experiment) : experimentCatalog034(); };
   const experimentParam034 = new URLSearchParams(location.search).get('experimento');

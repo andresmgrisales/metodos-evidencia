@@ -77,3 +77,13 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - Se publica `articulos/exposicion-persuasion-digital.html`, «¿Qué pesa más en la persuasión digital: qué tan convincente es un mensaje o cuántas personas lo ven?», sobre Tappin (2026), *Nature Human Behaviour*, DOI 10.1038/s41562-026-02644-9. Es la primera lectura del área «Ciencia y sociedad».
 - Aprobación editorial del 1 de diciembre de 2026, registrada en la agenda privada (lista del 1 de diciembre, candidato 3).
 - La tarjeta aparece primera en el Radar con el rótulo «Nuevo», y la Lectura 02 deja de llevarlo. «Destacados de la semana» muestra la nueva lectura en el lugar del Radar. La página usa la plantilla común y se agregó al `sitemap.xml`.
+
+### Experimenta · Experimento #004 · 2 de diciembre de 2026
+
+- Nuevo experimento «¿Cuántos datos necesito para mi estudio?», en `?seccion=laboratorio&experimento=tamano`. Aparece con el rótulo «Nuevo» y tiene una presentación de 135 palabras.
+- El simulador empieza preguntando el objetivo del estudio:
+  - **Estimar un porcentaje:** calcula el tamaño por precisión (margen de error y nivel de confianza), con corrección opcional por población finita y ajuste por no respuesta.
+  - **Comparar dos medias:** calcula el tamaño por potencia (diferencia mínima relevante d, α bilateral, potencia y abandono), con curva de potencia y análisis de sensibilidad («¿Ya tiene su muestra?»). Usa una aproximación normal con corrección de Guenther, cuyos resultados son muy cercanos a los de G*Power.
+  - Incluye una advertencia contra la «potencia observada».
+- Valores de referencia verificados: ±5 puntos al 95 % → 385 (población de 2.000 → 323; con 20 % de no respuesta → 404 contactos); d = 0,5 → 64 por grupo; d = 0,2 → 394; d = 0,8 → 26; potencia del 90 % con d = 0,5 → 86; con 30 por grupo, d mínima ≈ 0,74.
+- Los experimentos #001 y #003 enlazan al #004.
