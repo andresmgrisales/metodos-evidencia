@@ -83,7 +83,7 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - Nuevo experimento «¿Cuántos datos necesito para mi estudio?», en `?seccion=laboratorio&experimento=tamano`. Aparece con el rótulo «Nuevo» y tiene una presentación de 135 palabras.
 - El simulador empieza preguntando el objetivo del estudio:
   - **Estimar un porcentaje:** calcula el tamaño por precisión (margen de error y nivel de confianza), con corrección opcional por población finita y ajuste por no respuesta.
-  - **Comparar dos medias:** calcula el tamaño por potencia (diferencia mínima relevante d, α bilateral, potencia y abandono), con curva de potencia y análisis de sensibilidad («¿Ya tiene su muestra?»). Usa una aproximación normal con corrección de Guenther, cuyos resultados son muy cercanos a los de G*Power.
+  - **Comparar dos medias:** calcula el tamaño por potencia (diferencia mínima relevante d, α bilateral, potencia y abandono), con curva de potencia. Si el número de personas ya está limitado («¿Ya sabe cuántas personas puede incluir?»), calcula, antes de recoger los datos, la potencia con ese tamaño y la diferencia mínima detectable. Usa una aproximación normal con corrección de Guenther, cuyos resultados son muy cercanos a los de G*Power.
   - Incluye una advertencia contra la «potencia observada».
-- Valores de referencia verificados: ±5 puntos al 95 % → 385 (población de 2.000 → 323; con 20 % de no respuesta → 404 contactos); d = 0,5 → 64 por grupo; d = 0,2 → 394; d = 0,8 → 26; potencia del 90 % con d = 0,5 → 86; con 30 por grupo, d mínima ≈ 0,74.
+- Valores de referencia verificados: ±5 puntos al 95 % → 385 (población de 2.000 → 323; con 20 % de no respuesta → 404 contactos); d = 0,5 → 64 por grupo; d = 0,2 → 394; d = 0,8 → 26; potencia del 90 % con d = 0,5 → 86; con 30 por grupo, d mínima ≈ 0,74; con 40 por grupo y d = 0,5, potencia del 60 %.
 - Los experimentos #001 y #003 enlazan al #004.
