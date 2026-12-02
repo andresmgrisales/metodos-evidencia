@@ -712,8 +712,8 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
   // Ruta A: tamaño por precisión para estimar una proporción (con población finita y no respuesta).
   // Ruta B: tamaño por potencia para comparar dos medias independientes (prueba t bilateral,
   // aproximación normal con corrección de Guenther, cercana a G*Power), curva de potencia y
-  // análisis de sensibilidad («ya tengo mi muestra»).
-  const ss034 = {route:'estimar', p:50, e:5, conf:0.95, N:'', r:0, d:0.5, alpha:0.05, power:0.8, att:0, nHave:30};
+  // potencia y diferencia mínima detectable con un número de personas ya limitado («¿Ya sabe cuántas personas puede incluir?»).
+  const ss034 = {route:'estimar', p:50, e:5, conf:0.95, N:'', r:0, d:0.5, alpha:0.05, power:0.8, att:0, nHave:40};
   const ssNum = (x, dec=0) => Number(x).toLocaleString('es-CO', {minimumFractionDigits:dec, maximumFractionDigits:dec});
   function ssCdf(x){ const t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2); const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2); return x>=0?(1+y)/2:(1-y)/2; }
   function ssInv(p){ const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],
@@ -734,7 +734,8 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
     const perGroup=Math.ceil(2*(za+zb)*(za+zb)/(d*d)+corr-1e-9), recruit=Math.ceil(perGroup/(1-ss034.att/100)-1e-9);
     const powerAt=n=>n<=corr?0:ssCdf(Math.sqrt((n-corr)*d*d/2)-za);
     const mde=ss034.nHave>corr?(za+zb)*Math.sqrt(2/(ss034.nHave-corr)):NaN;
-    return {za, zb, d, perGroup, recruit, powerAt, mde};
+    const havePower=powerAt(ss034.nHave);
+    return {za, zb, d, perGroup, recruit, powerAt, mde, havePower};
   }
   function ssCurve(c){
     const W=640, H=230, L=46, R=16, T=14, B=40, xmax=Math.max(40, Math.ceil(c.perGroup*2/10)*10);
@@ -747,7 +748,8 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
       <line x1="${L}" x2="${W-R}" y1="${Y(ss034.power)}" y2="${Y(ss034.power)}" stroke="#c47a2c" stroke-dasharray="5 4"/><text x="${W-R}" y="${Y(ss034.power)-6}" text-anchor="end" font-size="12" fill="#a4621f">Potencia deseada ${ssNum(ss034.power*100)} %</text>
       <polyline points="${pts}" fill="none" stroke="#0b8c89" stroke-width="3" stroke-linejoin="round"/>
       <line x1="${X(c.perGroup)}" x2="${X(c.perGroup)}" y1="${Y(0)}" y2="${Y(c.powerAt(c.perGroup))}" stroke="#123e5d" stroke-dasharray="3 3"/><circle cx="${X(c.perGroup)}" cy="${Y(c.powerAt(c.perGroup))}" r="5" fill="#123e5d"/>
-      <text x="${Math.min(X(c.perGroup)+8,W-R-70)}" y="${Y(0)-8}" font-size="12" fill="#123e5d">n = ${ssNum(c.perGroup)}</text></svg>`;
+      <text x="${Math.min(X(c.perGroup)+8,W-R-70)}" y="${Y(0)-8}" font-size="12" fill="#123e5d">n = ${ssNum(c.perGroup)}</text>
+      ${ss034.nHave<=xmax?`<circle cx="${X(ss034.nHave)}" cy="${Y(c.havePower)}" r="5" fill="#fff" stroke="#c47a2c" stroke-width="2.5"/><text x="${Math.min(X(ss034.nHave)+8,W-R-90)}" y="${Math.max(Y(c.havePower)+16,T+28)}" font-size="12" fill="#a4621f">${ssNum(ss034.nHave)} disponibles</text>`:''}</svg>`;
   }
   function ssEstimateText(a){
     const fpc=a.finite?`<br>Con una población de ${ssNum(a.N)}: n = n₀ / [1 + (n₀ − 1) / N] = ${ssNum(a.need)}`:'';
@@ -758,7 +760,8 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
   function ssCompareText(c){
     return {perGroup:ssNum(c.perGroup), total:ssNum(c.perGroup*2), recruit:ssNum(c.recruit*2),
       take:`Para detectar una diferencia de d = ${ssNum(c.d,2)} con potencia de ${ssNum(ss034.power*100)} % y α = ${ssNum(ss034.alpha,2)} se necesitan <strong>${ssNum(c.perGroup)} personas por grupo</strong> (${ssNum(c.perGroup*2)} en total).${ss034.att>0?` Con ${ssNum(ss034.att)} % de abandono conviene reclutar <strong>${ssNum(c.recruit)} por grupo</strong> (${ssNum(c.recruit*2)} en total).`:''}`,
-      mde:Number.isFinite(c.mde)?`Con <strong>${ssNum(ss034.nHave)} personas por grupo</strong> solo es posible detectar, con potencia de ${ssNum(ss034.power*100)} %, diferencias de <strong>d ≥ ${ssNum(c.mde,2)}</strong>. Diferencias menores pueden existir y pasar inadvertidas.`:'Aumente el número de personas por grupo.'};
+      havePower:`${ssNum(c.havePower*100)} %`, mdeNum:Number.isFinite(c.mde)?`d ≥ ${ssNum(c.mde,2)}`:'—',
+      mde:Number.isFinite(c.mde)?`Con <strong>${ssNum(ss034.nHave)} personas por grupo</strong>, la potencia para detectar d = ${ssNum(c.d,2)} es del <strong>${ssNum(c.havePower*100)} %</strong>: si esa diferencia existe, hay esa probabilidad de detectarla${c.havePower>=ss034.power?', lo que alcanza la potencia deseada':''}. Para tener una potencia del ${ssNum(ss034.power*100)} % con ese tamaño, solo se detectan diferencias de <strong>d ≥ ${ssNum(c.mde,2)}</strong>; las menores pueden existir y pasar inadvertidas.`:'Aumente el número de personas por grupo.'};
   }
   function sampleSize034(){
     const a=ssEstimate(), at=ssEstimateText(a), c=ssCompare(), ct=ssCompareText(c), est=ss034.route==='estimar';
@@ -792,8 +795,9 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
 <div id="ssCurve">${ssCurve(c)}</div>
 <div class="method-takeaway" aria-live="polite"><p id="ssTakeB" style="margin:0">${ct.take}</p></div>
 </div></div>
-<div class="ss-have"><p class="ss-step"><strong>¿Ya tiene su muestra?</strong> Vea qué diferencia puede detectar con ella.</p>
-<div class="control-row"><label class="label" for="ssHave">Personas por grupo disponibles</label><strong id="ssHaveValue">${ssNum(ss034.nHave)}</strong></div><input class="slider" type="range" id="ssHave" min="5" max="500" step="1" value="${ss034.nHave}">
+<div class="ss-have"><p class="ss-step"><strong>¿Ya sabe cuántas personas puede incluir?</strong> Si el número está limitado, calcule la potencia con él antes de recoger los datos.</p>
+<div class="control-row"><label class="label" for="ssHave">Personas por grupo que puede incluir</label><strong id="ssHaveValue">${ssNum(ss034.nHave)}</strong></div><input class="slider" type="range" id="ssHave" min="5" max="500" step="1" value="${ss034.nHave}">
+<div class="method-metrics ss-metrics"><div class="method-metric"><div class="overline">POTENCIA CON ESE TAMAÑO</div><div class="num" id="ssHavePower">${ct.havePower}</div><div class="support">Probabilidad de detectar d = <span id="ssHaveD">${ssNum(ss034.d,2)}</span></div></div><div class="method-metric"><div class="overline">DIFERENCIA MÍNIMA DETECTABLE</div><div class="num" id="ssMdeNum">${ct.mdeNum}</div><div class="support">Con la potencia deseada</div></div></div>
 <p id="ssMde" class="ss-mde">${ct.mde}</p></div>
 <p class="small muted">Supuestos: dos grupos independientes del mismo tamaño, prueba t bilateral y varianzas iguales. Se usa una aproximación normal con corrección de Guenther, cuyos resultados son muy cercanos a los de G*Power.</p></div>
 <div class="ss-warning"><strong>La potencia se calcula antes, no después.</strong> Calcularla con el efecto observado una vez terminado el estudio («potencia observada») no aporta información nueva: depende directamente del valor p. Para interpretar un resultado sirven el intervalo de confianza y la diferencia mínima relevante, como en el <a href="?seccion=laboratorio&amp;experimento=significancia">experimento #003</a>.</div>
@@ -806,7 +810,7 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
     set('ssPValue',`${ssNum(ss034.p)} %`); set('ssEValue',`± ${ssNum(ss034.e,ss034.e%1?1:0)} puntos`); set('ssRValue',`${ssNum(ss034.r)} %`);
     set('ssNeed',at.need); set('ssContact',at.contact); set('ssFormula',at.formula,true); set('ssTakeA',at.take,true);
     set('ssDValue',ssNum(ss034.d,2)); set('ssAttValue',`${ssNum(ss034.att)} %`); set('ssHaveValue',ssNum(ss034.nHave));
-    set('ssPerGroup',ct.perGroup); set('ssRecruit',ct.recruit); set('ssCurve',ssCurve(c),true); set('ssTakeB',ct.take,true); set('ssMde',ct.mde,true);
+    set('ssPerGroup',ct.perGroup); set('ssRecruit',ct.recruit); set('ssCurve',ssCurve(c),true); set('ssTakeB',ct.take,true); set('ssMde',ct.mde,true); set('ssHavePower',ct.havePower); set('ssMdeNum',ct.mdeNum); set('ssHaveD',ssNum(ss034.d,2));
   }
   const ssFields={ssP:'p', ssE:'e', ssConf:'conf', ssR:'r', ssD:'d', ssAlpha:'alpha', ssPower:'power', ssAtt:'att', ssHave:'nHave'};
   function ssOnChange(e){
