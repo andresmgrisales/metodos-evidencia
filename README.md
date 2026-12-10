@@ -87,3 +87,11 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
   - Incluye una advertencia contra la «potencia observada».
 - Valores de referencia verificados: ±5 puntos al 95 % → 385 (población de 2.000 → 323; con 20 % de no respuesta → 404 contactos); d = 0,5 → 64 por grupo; d = 0,2 → 394; d = 0,8 → 26; potencia del 90 % con d = 0,5 → 86; con 30 por grupo, d mínima ≈ 0,74; con 40 por grupo y d = 0,5, potencia del 60 %.
 - Los experimentos #001 y #003 enlazan al #004.
+
+### Datos bajo análisis · Análisis 01 (IPC) · actualización a noviembre de 2026 · 10 de diciembre de 2026
+
+- `analisis/inflacion-y-nivel-de-precios.html` pasa del corte de septiembre al de noviembre de 2026, con el boletín del DANE publicado el 7 de diciembre de 2026: inflación anual 6,62 %, mensual 0,37 % y año corrido 6,33 %.
+- El último punto del índice reconstruido pasa de «Sep. 2026: 144,52» a «Nov. 2026: 145,33» (136,68 × 1,0633). El aumento acumulado desde diciembre de 2021 es de aproximadamente 45,33 %.
+- Nueva sección «3. Lo que cambió en 2026»: en 2026 la inflación anual volvió a subir (del 5,10 % en diciembre de 2025 al 6,62 % en noviembre de 2026). Se conserva el título. Las secciones siguientes pasan a ser 4 y 5, y en las fuentes se agrega el boletín técnico de noviembre de 2026.
+- Las mismas cifras se actualizan en `index.html`: la tarjeta de Datos bajo análisis, la vista interna del análisis y el experimento del IPC de Experimenta, cuyo último periodo pasa a «Nov. 2026».
+- Propuesta aceptada por el editor el 10 de diciembre de 2026 (encargo de la agenda privada del 6 de diciembre). Se publica cuando él apruebe el cambio.
