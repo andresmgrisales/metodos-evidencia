@@ -95,3 +95,12 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - Nueva sección «3. Lo que cambió en 2026»: en 2026 la inflación anual volvió a subir (del 5,10 % en diciembre de 2025 al 6,62 % en noviembre de 2026). Se conserva el título. Las secciones siguientes pasan a ser 4 y 5, y en las fuentes se agrega el boletín técnico de noviembre de 2026.
 - Las mismas cifras se actualizan en `index.html`: la tarjeta de Datos bajo análisis, la vista interna del análisis y el experimento del IPC de Experimenta, cuyo último periodo pasa a «Nov. 2026».
 - Propuesta aceptada por el editor el 10 de diciembre de 2026 (encargo de la agenda privada del 6 de diciembre). Se publica cuando él apruebe el cambio.
+
+### Datos bajo análisis · Análisis 04 (IPC) · «¿Qué está empujando la inflación en 2026?» · 10 de diciembre de 2026
+
+- Nueva página `analisis/que-empuja-la-inflacion-2026.html`, montada sobre el marco común. Usa los cuadros 1, 5, 6 y 7 del boletín técnico del DANE de noviembre de 2026 (publicado el 7 de diciembre de 2026) y, para la serie mes a mes, los boletines y comunicados mensuales de 2026.
+- Contenido: barras interactivas con tres vistas por rubro (aporte en puntos, variación anual y peso en la canasta), la fórmula aproximada del aporte, las subclases que más aportan, una tabla que compara los aportes de noviembre de 2025 y noviembre de 2026, y la inflación anual mes a mes de diciembre de 2025 a noviembre de 2026.
+- Nombre abreviado: «Vivienda y servicios públicos» corresponde a la división del DANE «Alojamiento, agua, electricidad, gas y otros combustibles». El nombre completo de cada rubro aparece al pasar el cursor sobre su barra.
+- En `index.html`: tarjeta nueva en *Datos bajo análisis* con la marca «NUEVO» (la brecha de desempleo deja de llevarla) y el destacado de *Datos bajo análisis* de Inicio pasa a esta publicación.
+- En el Análisis 01 se retira la sección «Lo que cambió en 2026», a pedido del editor; ese tema queda en el Análisis 04. Se conservan las cifras de noviembre de 2026 y las secciones vuelven a numerarse del 1 al 4.
+- Propuesta solicitada por el editor el 10 de diciembre de 2026. Se publica cuando él apruebe el cambio.
