@@ -104,3 +104,4 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - En `index.html`: tarjeta nueva en *Datos bajo análisis* con la marca «NUEVO» (la brecha de desempleo deja de llevarla). En «Destacados de la semana» de Inicio queda solo esta publicación, a todo el ancho; salen la brecha de desempleo y la Lectura 03, por decisión del editor.
 - En el Análisis 01 se retira la sección «Lo que cambió en 2026», a pedido del editor; ese tema queda en el Análisis 04. Se conservan las cifras de noviembre de 2026 y las secciones vuelven a numerarse del 1 al 4.
 - Propuesta solicitada por el editor el 10 de diciembre de 2026. Se publica cuando él apruebe el cambio.
+- Ajuste del 10 de diciembre de 2026, aprobado por el editor para publicar de inmediato: en la vista «Aporte» se aclara que el 69 % es la suma de los tres rubros sobre el total (6,62 puntos), con el porcentaje de cada uno (29,3 %, 23,4 % y 16,3 %).
