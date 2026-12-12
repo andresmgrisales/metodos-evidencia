@@ -114,3 +114,4 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - En `index.html`: tarjeta «NUEVO · LECTURA 04 · DEL AUTOR» en Radar científico (la Lectura 03 deja de llevar «NUEVO»). El destacado único de Inicio pasa a esta lectura. En Contacto se crea el bloque «Publicaciones recientes del autor» (`authorPubs035`); cada artículo nuevo se agrega al inicio de esa lista.
 - La lectura sobre referencias inventadas (PNAS), prevista en la agenda, pasa a ser la Lectura 05.
 - Propuesta solicitada por el editor el 12 de diciembre de 2026. Se publica cuando él apruebe el cambio.
+- Ajuste del 12 de diciembre de 2026, a pedido del editor: «Destacados de la semana» muestra dos publicaciones, la Lectura 04 (Del autor) y el Análisis 04 sobre la inflación.
