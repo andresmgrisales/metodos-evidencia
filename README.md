@@ -115,3 +115,13 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - La lectura sobre referencias inventadas (PNAS), prevista en la agenda, pasa a ser la Lectura 05.
 - Propuesta solicitada por el editor el 12 de diciembre de 2026. Se publica cuando él apruebe el cambio.
 - Ajuste del 12 de diciembre de 2026, a pedido del editor: «Destacados de la semana» muestra dos publicaciones, la Lectura 04 (Del autor) y el Análisis 04 sobre la inflación.
+
+### Experimenta · Experimento #005 «¿Le alcanza más el salario mínimo?» · 16 de diciembre de 2026
+
+- Nueva vista `?seccion=laboratorio&experimento=salario`, con una presentación de 138 palabras, marcada «NUEVO» (el experimento #004 deja de llevar la marca).
+- Simulador de poder de compra: salario, aumento e inflación de referencia, con tres casos («Así fue 2026», «Así será 2027», «Aumento igual a la inflación»). Cambio real = (1 + aumento) ÷ (1 + inflación) − 1.
+- Tablero: (1) aumento del mínimo frente a la inflación del año anterior, 2016–2027, con tabla de datos; (2) «diente de sierra» del poder de compra, con un índice de base enero de 2016 = 100 que se deflacta con la inflación de diciembre a diciembre; (3) mercado laboral de octubre de 2025 frente a octubre de 2026 (DANE, GEIH); (4) a quién más afecta el aumento; (5) qué se puede concluir y qué no.
+- Fuentes: los decretos del salario mínimo (serie del Banco de la República), los decretos 1469 de 2025 y 0159 de 2026, el acuerdo de concertación del 15 de diciembre de 2026 (pendiente de decreto), el IPC del DANE y la GEIH del DANE.
+- Cifras provisionales: la inflación de 2026 es la anual a noviembre (6,62 %) y el aumento de 2027 es el acuerdo (10,1 %). Deben actualizarse en enero de 2027 con el IPC de diciembre y el decreto.
+- En celular, los gráficos se deslizan de lado y empiezan mostrando los años más recientes.
+- Propuesta solicitada por el editor el 16 de diciembre de 2026. Se publica cuando él apruebe el cambio.

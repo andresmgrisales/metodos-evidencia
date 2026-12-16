@@ -481,6 +481,40 @@ a.btn{text-decoration:none!important}
 #experimentoTamano .control-row strong{font-size:17px}
 @media(min-width:900px){#experimentoTamano .method-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px}}
 @media(max-width:520px){.ss-switch{grid-template-columns:1fr}}
+
+/* Experimento #005 · salario mínimo e inflación */
+.sal-step{margin:16px 0 8px}
+.sal-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.sal-presets .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:11px 13px;font-size:14px;gap:2px;height:auto}
+.sal-presets .btn small{font-size:11.5px;font-weight:500;opacity:.85}
+.sal-input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #c9d6de;border-radius:10px;font:inherit;font-size:17px;font-weight:700;color:#12233a;background:#fff}
+#experimentoSalario .method-controls{display:grid;grid-template-columns:1fr;gap:16px}
+#experimentoSalario .method-takeaway strong{display:inline}
+.sal-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.sal-h{font-size:19px;line-height:1.35;margin:34px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink)}
+.sal-fig{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.sal-chart{display:block;width:100%;height:auto}
+.sal-fig figcaption{font-size:12px;line-height:1.6;color:#56677d;margin-top:6px}
+.sal-key{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 5px 0 8px;vertical-align:-1px}
+.sal-details{margin:12px 0}
+.sal-details summary{cursor:pointer;font-weight:700;color:#08716f;font-size:14px;min-height:32px}
+.sal-table-wrap{overflow-x:auto;margin-top:8px}
+.sal-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.sal-table th,.sal-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.sal-table th:first-child,.sal-table td:first-child{text-align:left}
+.sal-table thead th{font-size:11px;color:#56677d;text-transform:uppercase;letter-spacing:.5px}
+.sal-table tr.sal-hi td{font-weight:800;background:#fbf1dc}
+.sal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.sal-kpis .num{font-size:19px!important}
+.sal-fig{overflow-x:auto;direction:rtl}
+.sal-fig>*{direction:ltr}
+.sal-swipe{display:none}
+.sal-list{margin:8px 0 12px;padding-left:20px;line-height:1.65}
+.sal-list li{margin-bottom:6px}
+.sal-sources{margin:8px 0;padding-left:20px;font-size:13.5px;line-height:1.65}
+@media(min-width:900px){#experimentoSalario .method-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px}}
+@media(max-width:700px){.sal-presets{grid-template-columns:1fr}.sal-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sal-metrics{grid-template-columns:1fr!important}.sal-chart{min-width:640px}.sal-swipe{display:block;margin:10px 0 0;font-size:12.5px;font-weight:700;color:#08716f}}
+@media(max-width:480px){.sal-kpis{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -722,7 +756,7 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
 
   // Experimenta (26/11/2026): colección de tarjetas; cada experimento abre su propia vista
   // (?seccion=laboratorio&experimento=<id>). Los simuladores conservan su lógica original.
-  const experiments034 = {"muestra": {"tag": "EXPERIMENTO #001 · MUESTREO", "title": "¿Cómo influye el tamaño de muestra en la precisión?", "summary": "Margen de error de una proporción según el tamaño de la muestra.", "meta": "Simulador · Muestreo aleatorio simple", "intro": ["Cuando una encuesta informa que el 52 % de las personas prefiere una opción, ese porcentaje proviene de una muestra y no de toda la población. Otra muestra del mismo tamaño daría un resultado algo distinto. El margen de error resume cuánto puede variar la estimación solo por el azar del muestreo: cuanto mayor es la muestra, menor es esa variación. La ganancia, sin embargo, no es proporcional. Para reducir el margen a la mitad hay que cuadruplicar la muestra, porque el error depende de la raíz cuadrada de n. La proporción también influye: el margen es mayor cuando se acerca al 50 %.", "En el simulador se modifican el tamaño de muestra y la proporción esperada, y se observa cómo cambian el margen de error al 95 % y el intervalo ilustrativo. Una comparación útil es n = 100 frente a n = 400."], "more": "<p class=\"xp-more\"><a class=\"linkbtn\" href=\"?seccion=laboratorio&amp;experimento=tamano\">Calcular el tamaño de muestra de un estudio: experimento #004 →</a></p>"}, "ipc": {"tag": "EXPERIMENTO #002 · IPC", "title": "¿Cuánto representa hoy un valor de 2021?", "summary": "Actualización de un monto de diciembre de 2021 con el IPC.", "meta": "Simulador · IPC Colombia · Datos DANE", "intro": ["Un billete de 100.000 pesos conserva su valor nominal con el paso del tiempo, pero no su poder de compra. El índice de precios al consumidor (IPC), que publica el DANE, mide cómo cambia el costo de una canasta representativa de bienes y servicios de los hogares. Con ese índice, un monto de una fecha puede expresarse en pesos de otra: si los precios subieron 30 %, se necesitan 130.000 pesos para comprar lo que antes costaba 100.000. Esta actualización permite comparar salarios, arriendos o presupuestos de distintos años sin confundir aumentos nominales con aumentos reales.", "En el simulador se elige un valor de diciembre de 2021 y un periodo posterior. El resultado muestra el monto equivalente y la variación acumulada de precios, calculados con el índice nacional reconstruido a partir de las cifras oficiales del DANE."], "more": ""}, "significancia": {"tag": "EXPERIMENTO #003 · INFERENCIA", "title": "¿Significativo significa importante?", "summary": "Valor p, tamaño del efecto e intervalo de confianza en dos grupos hipotéticos.", "meta": "Simulador · Datos hipotéticos", "intro": ["El valor p indica qué tan compatibles son los datos con la hipótesis de que no existe diferencia. Un valor menor que 0,05 señala que una diferencia como la observada sería poco frecuente si no hubiera efecto, pero no dice que esa diferencia sea grande ni que tenga consecuencias prácticas. Con muestras muy grandes, diferencias mínimas resultan significativas; con muestras pequeñas, diferencias relevantes pueden no serlo. Por eso conviene mirar también el tamaño del efecto, el intervalo de confianza y un umbral de relevancia definido antes de ver los resultados.", "En el simulador se comparan dos grupos hipotéticos. Se ajustan los participantes por grupo, la diferencia de medias y la diferencia mínima relevante, y se observan el valor p, el efecto estandarizado d y el intervalo de confianza del 95 %."], "more": "<p class=\"xp-more\"><button class=\"linkbtn\" data-article=\"metodo\">Leer la lectura completa sobre significancia →</button></p><p class=\"xp-more\"><a class=\"linkbtn\" href=\"?seccion=laboratorio&amp;experimento=tamano\">¿Cuántos participantes se necesitan para detectar esa diferencia? Experimento #004 →</a></p>"}, "tamano": {"tag": "EXPERIMENTO #004 · DISEÑO DE ESTUDIOS", "title": "¿Cuántos datos necesito para mi estudio?", "summary": "Tamaño de muestra por precisión, para estimar, y por potencia, para comparar dos grupos.", "meta": "Simulador · Diseño de estudios", "nuevo": true, "intro": ["Antes de recoger datos conviene decidir cuántos se necesitan, y la respuesta depende del objetivo. Si se quiere estimar un valor, como el porcentaje de estudiantes que trabaja, el tamaño se calcula por precisión: qué margen de error se acepta. Si se quiere comparar grupos, como dos métodos de enseñanza, se calcula con un análisis de potencia: la probabilidad de detectar una diferencia si realmente existe. En ambos casos, la decisión clave no es el número final, sino lo que se fija antes: el margen aceptable o la diferencia mínima que vale la pena detectar.", "En el simulador se elige primero el objetivo y luego se ajustan los supuestos. El resultado muestra la muestra necesaria, ajustada por no respuesta o abandono; la curva de potencia, y qué diferencia puede detectarse con una muestra ya disponible."], "more": ""}};
+  const experiments034 = {"muestra": {"tag": "EXPERIMENTO #001 · MUESTREO", "title": "¿Cómo influye el tamaño de muestra en la precisión?", "summary": "Margen de error de una proporción según el tamaño de la muestra.", "meta": "Simulador · Muestreo aleatorio simple", "intro": ["Cuando una encuesta informa que el 52 % de las personas prefiere una opción, ese porcentaje proviene de una muestra y no de toda la población. Otra muestra del mismo tamaño daría un resultado algo distinto. El margen de error resume cuánto puede variar la estimación solo por el azar del muestreo: cuanto mayor es la muestra, menor es esa variación. La ganancia, sin embargo, no es proporcional. Para reducir el margen a la mitad hay que cuadruplicar la muestra, porque el error depende de la raíz cuadrada de n. La proporción también influye: el margen es mayor cuando se acerca al 50 %.", "En el simulador se modifican el tamaño de muestra y la proporción esperada, y se observa cómo cambian el margen de error al 95 % y el intervalo ilustrativo. Una comparación útil es n = 100 frente a n = 400."], "more": "<p class=\"xp-more\"><a class=\"linkbtn\" href=\"?seccion=laboratorio&amp;experimento=tamano\">Calcular el tamaño de muestra de un estudio: experimento #004 →</a></p>"}, "ipc": {"tag": "EXPERIMENTO #002 · IPC", "title": "¿Cuánto representa hoy un valor de 2021?", "summary": "Actualización de un monto de diciembre de 2021 con el IPC.", "meta": "Simulador · IPC Colombia · Datos DANE", "intro": ["Un billete de 100.000 pesos conserva su valor nominal con el paso del tiempo, pero no su poder de compra. El índice de precios al consumidor (IPC), que publica el DANE, mide cómo cambia el costo de una canasta representativa de bienes y servicios de los hogares. Con ese índice, un monto de una fecha puede expresarse en pesos de otra: si los precios subieron 30 %, se necesitan 130.000 pesos para comprar lo que antes costaba 100.000. Esta actualización permite comparar salarios, arriendos o presupuestos de distintos años sin confundir aumentos nominales con aumentos reales.", "En el simulador se elige un valor de diciembre de 2021 y un periodo posterior. El resultado muestra el monto equivalente y la variación acumulada de precios, calculados con el índice nacional reconstruido a partir de las cifras oficiales del DANE."], "more": ""}, "significancia": {"tag": "EXPERIMENTO #003 · INFERENCIA", "title": "¿Significativo significa importante?", "summary": "Valor p, tamaño del efecto e intervalo de confianza en dos grupos hipotéticos.", "meta": "Simulador · Datos hipotéticos", "intro": ["El valor p indica qué tan compatibles son los datos con la hipótesis de que no existe diferencia. Un valor menor que 0,05 señala que una diferencia como la observada sería poco frecuente si no hubiera efecto, pero no dice que esa diferencia sea grande ni que tenga consecuencias prácticas. Con muestras muy grandes, diferencias mínimas resultan significativas; con muestras pequeñas, diferencias relevantes pueden no serlo. Por eso conviene mirar también el tamaño del efecto, el intervalo de confianza y un umbral de relevancia definido antes de ver los resultados.", "En el simulador se comparan dos grupos hipotéticos. Se ajustan los participantes por grupo, la diferencia de medias y la diferencia mínima relevante, y se observan el valor p, el efecto estandarizado d y el intervalo de confianza del 95 %."], "more": "<p class=\"xp-more\"><button class=\"linkbtn\" data-article=\"metodo\">Leer la lectura completa sobre significancia →</button></p><p class=\"xp-more\"><a class=\"linkbtn\" href=\"?seccion=laboratorio&amp;experimento=tamano\">¿Cuántos participantes se necesitan para detectar esa diferencia? Experimento #004 →</a></p>"}, "tamano": {"tag": "EXPERIMENTO #004 · DISEÑO DE ESTUDIOS", "title": "¿Cuántos datos necesito para mi estudio?", "summary": "Tamaño de muestra por precisión, para estimar, y por potencia, para comparar dos grupos.", "meta": "Simulador · Diseño de estudios", "intro": ["Antes de recoger datos conviene decidir cuántos se necesitan, y la respuesta depende del objetivo. Si se quiere estimar un valor, como el porcentaje de estudiantes que trabaja, el tamaño se calcula por precisión: qué margen de error se acepta. Si se quiere comparar grupos, como dos métodos de enseñanza, se calcula con un análisis de potencia: la probabilidad de detectar una diferencia si realmente existe. En ambos casos, la decisión clave no es el número final, sino lo que se fija antes: el margen aceptable o la diferencia mínima que vale la pena detectar.", "En el simulador se elige primero el objetivo y luego se ajustan los supuestos. El resultado muestra la muestra necesaria, ajustada por no respuesta o abandono; la curva de potencia, y qué diferencia puede detectarse con una muestra ya disponible."], "more": ""}, "salario": {"tag": "EXPERIMENTO #005 · ECONOMÍA Y DATOS", "title": "¿Le alcanza más el salario mínimo?", "summary": "Simulador y tablero con cifras oficiales: aumento del mínimo, inflación y mercado laboral, 2016–2027.", "meta": "Simulador y tablero · Datos oficiales", "nuevo": true, "intro": ["En 2026 el salario mínimo subió 23 %, uno de los mayores aumentos de las últimas décadas, y para 2027 subirá 10,1 % por acuerdo entre empresarios, centrales obreras y Gobierno. ¿Qué significan esos porcentajes para el bolsillo? Depende de la inflación: un aumento solo mejora el poder de compra si supera la subida de los precios.", "Este experimento reúne cifras oficiales de los decretos del salario mínimo, del DANE y del Banco de la República para comparar el aumento del mínimo con la inflación desde 2016, mostrar cómo se gana y se pierde poder de compra a lo largo del año y revisar qué pasó en el mercado laboral. El simulador permite probar con cualquier salario. Las cifras de 2026 y 2027 son provisionales hasta que se conozcan la inflación de diciembre y el decreto de 2027."], "more": ""}};
   // Experimento #004 · ¿Cuántos datos necesito? (2/12/2026)
   // Ruta A: tamaño por precisión para estimar una proporción (con población finita y no respuesta).
   // Ruta B: tamaño por potencia para comparar dos medias independientes (prueba t bilateral,
@@ -841,10 +875,162 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
     document.querySelectorAll('[data-ss-route]').forEach(x=>{const on=x.dataset.ssRoute===ss034.route; x.setAttribute('aria-pressed',String(on)); x.classList.toggle('ghost',!on);});
     const A=document.getElementById('ssEstimar'), B=document.getElementById('ssComparar'); if(A) A.hidden=!est; if(B) B.hidden=est;
   });
+  // Experimento #005 · salario mínimo e inflación (16/12/2026).
+  // Datos oficiales: salario mínimo por decreto (y acuerdo de concertación para 2027), inflación anual DANE (diciembre a diciembre).
+  // 2026: inflación anual a noviembre (provisional hasta el dato de diciembre). 2027: acuerdo del 15/12/2026, pendiente de decreto.
+  const sal035 = {s:1750905, i:10.1, pi:6.62};
+  const salSM = {2015:644350,2016:689455,2017:737717,2018:781242,2019:828116,2020:877803,2021:908526,2022:1000000,2023:1160000,2024:1300000,2025:1423500,2026:1750905,2027:1927746};
+  const salINF = {2015:6.77,2016:5.75,2017:4.09,2018:3.18,2019:3.80,2020:1.61,2021:5.62,2022:13.12,2023:9.28,2024:5.20,2025:5.10,2026:6.62};
+  const salYears = [2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027];
+  const salProv = y => y >= 2026;
+  const salPct = (v,d=1) => Number(v).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const salMoney = v => '$' + Math.round(v).toLocaleString('es-CO');
+  const salInc = y => (salSM[y]/salSM[y-1]-1)*100;
+  const salReal = (i,pi) => ((1+i/100)/(1+pi/100)-1)*100;
+  function salPrices(){ const P={2015:100}; for(let y=2016;y<=2026;y++) P[y]=P[y-1]*(1+salINF[y]/100); return P; }
+  function salCalc(){
+    const s=Math.max(0,Number(sal035.s)||0), i=Number(sal035.i), pi=Number(sal035.pi);
+    const nuevo=s*(1+i/100), real=salReal(i,pi), hoy=nuevo/(1+pi/100);
+    return {s, i, pi, nuevo, real, hoy, aumento:nuevo-s, difReal:hoy-s};
+  }
+  function salTake(c){
+    if(!c.s) return 'Escriba un salario mensual para ver el resultado.';
+    const r=Math.abs(c.real)<0.05?0:c.real;
+    if(r>0) return `Con un aumento de <strong>${salPct(c.i)} %</strong> y una inflación de <strong>${salPct(c.pi,2)} %</strong>, el salario <strong>gana ${salPct(r)} %</strong> de poder de compra: unos <strong>${salMoney(c.difReal)}</strong> al mes en pesos de hoy.`;
+    if(r<0) return `Con un aumento de <strong>${salPct(c.i)} %</strong> y una inflación de <strong>${salPct(c.pi,2)} %</strong>, el salario <strong>pierde ${salPct(-r)} %</strong> de poder de compra: unos <strong>${salMoney(-c.difReal)}</strong> al mes en pesos de hoy, aunque el número en el recibo de pago suba.`;
+    return `Con un aumento igual a la inflación, el salario <strong>mantiene</strong> su poder de compra: sube en pesos, pero compra lo mismo.`;
+  }
+  function salBars(){
+    const W=720,H=300,x0=44,x1=708,y0=246,y1=24,max=25,n=salYears.length,g=(x1-x0)/n,bw=15;
+    const Y=v=>y0-v/max*(y0-y1);
+    let s=`<svg class="sal-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aumento del salario mínimo frente a la inflación del año anterior, 2016 a 2027" xmlns="http://www.w3.org/2000/svg">`;
+    for(let v=0; v<=25; v+=5){ s+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e9f0"/><text x="${x0-6}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="#56677d">${v} %</text>`; }
+    salYears.forEach((y,k)=>{
+      const cx=x0+g*k+g/2, inc=salInc(y), inf=salINF[y-1], hi=y===2026;
+      if(hi) s+=`<rect x="${cx-g/2+2}" y="${y1-6}" width="${g-4}" height="${y0-y1+6}" fill="#fbf1dc" rx="6"/>`;
+      s+=`<rect x="${cx-bw-1}" y="${Y(inc)}" width="${bw}" height="${y0-Y(inc)}" rx="3" fill="${salProv(y)&&y===2027?'#6fb3ad':'#08716f'}"><title>${y}: aumento del mínimo ${salPct(inc,2)} %${y===2027?' (acuerdo, provisional)':''}</title></rect>`;
+      s+=`<rect x="${cx+1}" y="${Y(inf)}" width="${bw}" height="${y0-Y(inf)}" rx="3" fill="#c58a2b"><title>Inflación de ${y-1}: ${salPct(inf,2)} %${y-1===2026?' (anual a noviembre, provisional)':''}</title></rect>`;
+      s+=`<text x="${cx-bw/2-1}" y="${Y(inc)-5}" text-anchor="middle" font-size="12" font-weight="700" fill="#12233a">${salPct(inc)}</text>`;
+      s+=`<text x="${cx}" y="${y0+17}" text-anchor="middle" font-size="13.5" fill="#12233a">${y}${salProv(y)?'*':''}</text>`;
+    });
+    s+=`<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#8fa1b3"/></svg>`;
+    return s;
+  }
+  function salSaw(){
+    const P=salPrices(), base=salSM[2016]/P[2015];
+    const W=720,H=300,x0=44,x1=708,y0=256,y1=22,lo=90,hi=155,span=(x1-x0)/12;
+    const X=t=>x0+(t-2016)*span, Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);
+    let s=`<svg class="sal-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Poder de compra del salario mínimo al empezar y al terminar cada año, base enero de 2016 igual a 100" xmlns="http://www.w3.org/2000/svg">`;
+    for(let v=90; v<=150; v+=10){ s+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e9f0"/><text x="${x0-6}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="#56677d">${v}</text>`; }
+    s+=`<line x1="${x0}" x2="${x1}" y1="${Y(100)}" y2="${Y(100)}" stroke="#8fa1b3" stroke-dasharray="4 4"/>`;
+    let prevEnd=null;
+    salYears.forEach(y=>{
+      const a=salSM[y]/P[y-1]/base*100, xa=X(y)+2, xb=X(y+1)-2;
+      if(prevEnd) s+=`<line x1="${prevEnd[0]}" y1="${prevEnd[1]}" x2="${xa}" y2="${Y(a)}" stroke="#9fb3c4" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+      if(P[y]){
+        const b=salSM[y]/P[y]/base*100, col=y===2026?'#b0661c':'#08716f';
+        s+=`<line x1="${xa}" y1="${Y(a)}" x2="${xb}" y2="${Y(b)}" stroke="${col}" stroke-width="4" stroke-linecap="round"${salProv(y)?' stroke-dasharray="8 5"':''}><title>${y}: ${salPct(a)} al empezar el año y ${salPct(b)} al terminarlo${salProv(y)?' (provisional)':''}</title></line>`;
+        s+=`<circle cx="${xa}" cy="${Y(a)}" r="4.5" fill="${col}"/>`;
+        prevEnd=[xb,Y(b)];
+      } else {
+        s+=`<circle cx="${xa}" cy="${Y(a)}" r="6" fill="#fff" stroke="#08716f" stroke-width="3"><title>${y}: ${salPct(a)} al empezar el año (provisional)</title></circle>`;
+      }
+      s+=`<text x="${X(y)+span/2}" y="${y0+18}" text-anchor="middle" font-size="13.5" fill="#12233a">${y}${salProv(y)?'*':''}</text>`;
+    });
+    s+=`<text x="${X(2026)+span/2}" y="${Y(salSM[2026]/P[2025]/base*100)-10}" text-anchor="middle" font-size="14" font-weight="800" fill="#8a4f12">+23 %</text>`;
+    s+=`</svg>`;
+    return s;
+  }
+  function salTable(){
+    return `<div class="sal-table-wrap"><table class="sal-table"><thead><tr><th scope="col">Año</th><th scope="col">Salario mínimo</th><th scope="col">Aumento</th><th scope="col">Inflación del año anterior</th><th scope="col">Cambio real</th></tr></thead><tbody>`
+      + salYears.map(y=>{const inc=salInc(y), r=salReal(inc,salINF[y-1]); return `<tr${y===2026?' class="sal-hi"':''}><td>${y}${salProv(y)?'*':''}</td><td>${salMoney(salSM[y])}</td><td>${salPct(inc,2)} %</td><td>${salPct(salINF[y-1],2)} %</td><td>${r>=0?'+':'−'}${salPct(Math.abs(r))} %</td></tr>`;}).join('')
+      + `</tbody></table></div>`;
+  }
+  function salaryWidget035(){
+    const c=salCalc();
+    const preset=(k,t,sub)=>`<button type="button" class="btn ghost mini" data-sal-preset="${k}">${t}<small>${sub}</small></button>`;
+    return `<section class="card" id="experimentoSalario"><div class="tag">SIMULADOR</div>
+<p class="sal-step"><strong>1. ¿Cuánto cambia el poder de compra de un salario?</strong></p>
+<div class="sal-presets" role="group" aria-label="Casos para probar">${preset('2026','Así fue 2026','Mínimo +23 % · inflación 2025: 5,10 %')}${preset('2027','Así será 2027*','Mínimo +10,1 % · inflación 2026: 6,62 %')}${preset('igual','Aumento igual a la inflación','Mismo salario, mismo poder de compra')}</div>
+<div class="method-grid"><div class="method-controls">
+<div><label class="label" for="salS">Salario mensual actual (pesos)</label><input class="sal-input" type="number" id="salS" min="0" step="1000" inputmode="numeric" value="${Math.round(sal035.s)}"><div class="small muted">Por defecto, el salario mínimo de 2026: $1.750.905.</div></div>
+<div><div class="control-row"><label class="label" for="salI">Aumento que recibe</label><strong id="salIValue">${salPct(sal035.i)} %</strong></div><input class="slider" type="range" id="salI" min="0" max="30" step="0.1" value="${sal035.i}"></div>
+<div><div class="control-row"><label class="label" for="salPi">Inflación con la que se compara</label><strong id="salPiValue">${salPct(sal035.pi,2)} %</strong></div><input class="slider" type="range" id="salPi" min="0" max="15" step="0.01" value="${sal035.pi}"><div class="small muted">La inflación de 2026 a noviembre fue 6,62 %. El dato de todo el año sale en enero.</div></div>
+</div><div>
+<div class="method-metrics sal-metrics"><div class="method-metric"><div class="overline">NUEVO SALARIO</div><div class="num" id="salNuevo">${salMoney(c.nuevo)}</div><div class="support" id="salAumento">+${salMoney(c.aumento)} al mes</div></div><div class="method-metric"><div class="overline">PODER DE COMPRA</div><div class="num" id="salReal">${c.real>=0?'+':'−'}${salPct(Math.abs(c.real))} %</div><div class="support">frente a la inflación elegida</div></div><div class="method-metric"><div class="overline">EN PESOS DE HOY</div><div class="num" id="salHoy">${salMoney(c.hoy)}</div><div class="support">lo que compra el nuevo salario a precios actuales</div></div></div>
+<div class="method-takeaway"><p id="salTake">${salTake(c)}</p></div>
+<p class="small muted">Cálculo: cambio real = (1 + aumento) ÷ (1 + inflación) − 1.</p>
+</div></div>
+
+<h3 class="sal-h">2. Aumento del mínimo frente a la inflación, 2016–2027</h3>
+<p>Cada año el mínimo se fija mirando la inflación del año anterior. La barra verde es el aumento del mínimo y la naranja, la inflación con la que se compara.</p>
+<p class="sal-swipe">← Deslice el gráfico para ver los años anteriores</p><figure class="sal-fig">${salBars()}<figcaption><span class="sal-key" style="background:#08716f"></span>Aumento del salario mínimo <span class="sal-key" style="background:#c58a2b"></span>Inflación del año anterior · * provisional</figcaption></figure>
+<div class="method-takeaway"><p>Entre 2016 y 2025 el mínimo subió cada año entre 0,2 y 4,5 puntos por encima de la inflación del año anterior. <strong>2026 fue un caso aparte</strong>: subió 23 % con una inflación previa de 5,10 %, una ganancia real de cerca de 17 %. En 2027 la diferencia vuelve a ser de unos 3,5 puntos.</p></div>
+<details class="sal-details"><summary>Ver los datos en una tabla</summary>${salTable()}</details>
+
+<h3 class="sal-h">3. El «diente de sierra»: se gana en enero y se pierde durante el año</h3>
+<p>El aumento llega en enero, pero los precios suben mes a mes. Por eso el poder de compra salta al empezar cada año y baja hasta diciembre. El gráfico lo muestra con un índice: el poder de compra del mínimo en enero de 2016 vale 100.</p>
+<p class="sal-swipe">← Deslice el gráfico para ver los años anteriores</p><figure class="sal-fig">${salSaw()}<figcaption>Cada tramo va de enero (punto) a diciembre del mismo año. Línea punteada horizontal: el nivel de enero de 2016. * provisional.</figcaption></figure>
+<div class="method-takeaway"><p>En 2021 y 2022 la inflación de cada año superó el aumento del mínimo, así que al terminar esos años el mínimo compraba menos que al terminar el año anterior; a fines de 2022 estaba apenas por encima del nivel de enero de 2016. Con el aumento de 2026, el índice pasó de 119 en diciembre de 2025 a 147 en enero de 2026. Con la inflación de 2026, que a noviembre va en 6,62 % anual, terminaría el año cerca de 138: buena parte de la ganancia se mantiene, pero no toda.</p></div>
+
+<h3 class="sal-h">4. ¿Qué pasó en el mercado laboral?</h3>
+<p>Comparación de octubre de 2025 con octubre de 2026, el mes más reciente publicado por el DANE.</p>
+<div class="sal-kpis">
+<div class="method-metric"><div class="overline">TASA DE DESEMPLEO</div><div class="num">8,2 % → 8,4 %</div><div class="support">+0,2 puntos</div></div>
+<div class="method-metric"><div class="overline">PERSONAS OCUPADAS</div><div class="num">−325.000</div><div class="support">de 24,37 a 24,05 millones</div></div>
+<div class="method-metric"><div class="overline">INFORMALIDAD</div><div class="num">56,1 % → 54,3 %</div><div class="support">598.000 ocupados informales menos</div></div>
+<div class="method-metric"><div class="overline">OCUPADOS FORMALES</div><div class="num">+273.000</div><div class="support">cálculo del portal con cifras del DANE</div></div>
+<div class="method-metric"><div class="overline">FUERA DEL MERCADO LABORAL</div><div class="num">+849.000</div><div class="support">personas que ni trabajan ni buscan trabajo</div></div>
+</div>
+<div class="method-takeaway"><p>En el primer año con el alza de 23 %, el desempleo cambió poco, hubo menos ocupados y más personas fuera del mercado laboral; la informalidad bajó porque se redujeron los empleos informales, mientras los formales aumentaron. Estos cambios ocurrieron al mismo tiempo que el alza, pero también que otros factores, como la reforma laboral y la caída del empleo en el campo que reporta el DANE. <strong>Con estas cifras no se puede atribuir ninguno de ellos al salario mínimo.</strong></p></div>
+
+<h3 class="sal-h">5. ¿A quién más afecta el aumento?</h3>
+<ul class="sal-list"><li><strong>A quienes ganan el mínimo:</strong> su ingreso sube el porcentaje acordado, y su poder de compra depende de la inflación, como muestra el simulador.</li><li><strong>A los pensionados con pensión mínima:</strong> ninguna pensión puede ser inferior al salario mínimo (Constitución, artículo 48), así que la pensión mínima sube en la misma proporción. Las pensiones más altas se ajustan con la inflación del año anterior.</li><li><strong>A los empleadores:</strong> el salario mínimo es la base del costo de contratar a quienes lo ganan, junto con las prestaciones y los aportes que se calculan sobre él.</li></ul>
+<p>En la negociación de 2027, los empresarios propusieron al comienzo un aumento de 6,77 % y las centrales obreras, de 16 %. El 15 de diciembre de 2026 las partes acordaron 10,1 %, el primer aumento concertado en tres años.</p>
+
+<div class="ss-warning"><strong>Qué se puede concluir y qué no.</strong> El simulador y los gráficos muestran cuánto compra el salario mínimo frente a los precios, con cifras oficiales. No muestran si un aumento fue acertado ni cuáles son sus efectos sobre el empleo o la inflación: para eso se necesitan estudios que separen el efecto del salario mínimo del de otros factores. * Las cifras de 2026 y 2027 son provisionales: la inflación de 2026 es la anual a noviembre y el aumento de 2027 es el acuerdo del 15 de diciembre, pendiente de decreto. Se actualizarán en enero de 2027.</div>
+
+<h3 class="sal-h">Fuentes</h3>
+<ul class="sal-sources">
+<li>Salario mínimo 2016–2025: decretos del Gobierno nacional, compilados por el <a href="https://banrep.gov.co/es/estadisticas-economicas/series-estadisticas-historicas-colombia" target="_blank" rel="noopener">Banco de la República (series estadísticas históricas) ↗</a>.</li>
+<li>Salario mínimo 2026: <a href="https://cancilleria.gov.co/normograma/compilacion/docs/decreto_1469_2025.htm" target="_blank" rel="noopener">Decreto 1469 del 29 de diciembre de 2025 ↗</a>. En febrero de 2026 fue suspendido provisionalmente y el <a href="https://normograma.supersalud.gov.co/compilacion/docs/decreto_0159_2026.htm" target="_blank" rel="noopener">Decreto 0159 de 2026 ↗</a> mantuvo transitoriamente el mismo valor; luego se levantó la suspensión.</li>
+<li>Salario mínimo 2027: acuerdo de la Comisión Permanente de Concertación de Políticas Salariales y Laborales del 15 de diciembre de 2026 (<a href="https://www.portafolio.co/economia/salario-minimo-2027-luego-de-3-anos-se-logra-un-acuerdo-y-subira-10-508366" target="_blank" rel="noopener">Portafolio ↗</a>), pendiente de decreto. Propuestas iniciales: <a href="https://cambiocolombia.com/salario-minimo-2027-propuestas-aumento-sindicatos-empresarios" target="_blank" rel="noopener">Cambio ↗</a>.</li>
+<li>Inflación anual (diciembre a diciembre) y noviembre de 2026: <a href="https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica" target="_blank" rel="noopener">DANE, IPC ↗</a>.</li>
+<li>Mercado laboral, octubre de 2025 y 2026: <a href="https://www.dane.gov.co/files/operaciones/GEIH/pres-GEIH-oct2026.pdf" target="_blank" rel="noopener">DANE, GEIH, presentación de octubre de 2026 ↗</a>.</li>
+</ul>
+<p class="xp-more"><a class="linkbtn" href="analisis/que-empuja-la-inflacion-2026.html">¿Qué está empujando la inflación en 2026? Análisis 04 →</a></p>
+</section>`;
+  }
+  function salRefresh(){
+    if(!document.getElementById('experimentoSalario')) return;
+    const c=salCalc(), set=(id,v,html)=>{const e=document.getElementById(id); if(e){ if(html) e.innerHTML=v; else e.textContent=v; }};
+    set('salIValue',`${salPct(sal035.i)} %`); set('salPiValue',`${salPct(sal035.pi,2)} %`);
+    set('salNuevo',salMoney(c.nuevo)); set('salAumento',`+${salMoney(c.aumento)} al mes`);
+    set('salReal',`${c.real>=0?'+':'−'}${salPct(Math.abs(c.real))} %`); set('salHoy',salMoney(c.hoy)); set('salTake',salTake(c),true);
+  }
+  function salOnChange(e){
+    const id=e.target && e.target.id; if(!id) return;
+    if(id==='salS'){ const v=Number(e.target.value); sal035.s=Number.isFinite(v)&&v>0?v:0; salRefresh(); }
+    else if(id==='salI'){ sal035.i=Number(e.target.value); salRefresh(); }
+    else if(id==='salPi'){ sal035.pi=Number(e.target.value); salRefresh(); }
+  }
+  document.addEventListener('input', salOnChange);
+  document.addEventListener('change', salOnChange);
+  document.addEventListener('click', function(e){
+    const b=e.target.closest('[data-sal-preset]'); if(!b) return;
+    const k=b.dataset.salPreset;
+    if(k==='2026'){ sal035.s=1423500; sal035.i=23; sal035.pi=5.10; }
+    else if(k==='2027'){ sal035.s=1750905; sal035.i=10.1; sal035.pi=6.62; }
+    else if(k==='igual'){ sal035.i=sal035.pi; }
+    const S=document.getElementById('salS'), I=document.getElementById('salI'), Pi=document.getElementById('salPi');
+    if(S) S.value=Math.round(sal035.s); if(I) I.value=sal035.i; if(Pi) Pi.value=sal035.pi;
+    document.querySelectorAll('[data-sal-preset]').forEach(x=>x.classList.toggle('ghost', x!==b));
+    salRefresh();
+  });
   function experimentSims034(){
     const cards = laboratory().match(/<section class="card">[\s\S]*?<\/section>/g) || [];
     const strip = html => html.replace(/<div class="tag">[\s\S]*?<\/div><h3>[\s\S]*?<\/h3>/, '<div class="tag">SIMULADOR</div>');
-    return {muestra: strip(cards[0]||''), ipc: strip(cards[1]||''), significancia: methodWidget(), tamano: sampleSize034()};
+    return {muestra: strip(cards[0]||''), ipc: strip(cards[1]||''), significancia: methodWidget(), tamano: sampleSize034(), salario: salaryWidget035()};
   }
   function experimentCatalog034(){
     return '<div class="page-head"><div class="eyebrow">SIMULACIONES Y EXPLORACIÓN</div><h1>Experimenta</h1><p>Experiencias breves para observar cómo cambian los resultados cuando se modifican parámetros.</p></div>'
@@ -856,7 +1042,7 @@ function me033Catalog(){return '<section class="page-head"><div class="eyebrow">
     return `<a class="me033-back" href="?seccion=laboratorio">← Volver a Experimenta</a>`
       + `<div class="page-head"><div class="eyebrow">EXPERIMENTA · ${x.tag}</div><h1>${x.title}</h1></div>`
       + `<div class="xp-intro">${x.intro.map(p => `<p>${p}</p>`).join('')}${x.more}</div>`
-      + `<div class="xp-sim${id==='significancia'||id==='tamano'?' xp-wide':''}">${experimentSims034()[id]}</div>`;
+      + `<div class="xp-sim${id==='significancia'||id==='tamano'||id==='salario'?' xp-wide':''}">${experimentSims034()[id]}</div>`;
   }
   templates.laboratorio = function(){ return state.experiment ? experimentDetail034(state.experiment) : experimentCatalog034(); };
   const experimentParam034 = new URLSearchParams(location.search).get('experimento');
