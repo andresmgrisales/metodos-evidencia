@@ -1077,8 +1077,33 @@ document.addEventListener('click',function(e){
 })();
 </script>
 
-<!-- GoatCounter: un registro por carga de pagina; la consulta publica de TOTAL no registra visitas adicionales. -->
-<script data-goatcounter="https://metodos-evidencia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- GoatCounter: un registro por sección y por experimento (16/12/2026). El conteo automático está apagado (no_onload)
+     y el script de abajo registra cada vista con su propia ruta: Inicio, ?seccion=radar, ?seccion=laboratorio&experimento=salario, etc.
+     Las etiquetas de campaña (utm_campaign) se siguen leyendo de la dirección. La consulta pública de TOTAL no registra visitas. -->
+<script data-goatcounter="https://metodos-evidencia.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var base=location.pathname.replace(/index\.html$/,''), last=null, pending=[];
+  function viewPath(){
+    try{
+      if(!state||state.page==='inicio') return base;
+      var q='?seccion='+encodeURIComponent(state.page);
+      if(state.page==='laboratorio'&&state.experiment) q+='&experimento='+encodeURIComponent(state.experiment);
+      return base+q;
+    }catch(_){ return base; }
+  }
+  function flush(){ var gc=window.goatcounter; if(!gc||typeof gc.count!=='function') return; while(pending.length) gc.count(pending.shift()); }
+  function send(internal){
+    var path=viewPath(); if(path===last) return; last=path;
+    var vars={path:path, title:document.title};
+    if(internal) vars.referrer=location.origin+base; // navegación dentro del sitio: no se atribuye a la red social de origen
+    pending.push(vars); flush();
+  }
+  var tag=document.querySelector('script[data-goatcounter]'); if(tag) tag.addEventListener('load', flush);
+  send(false);
+  if(typeof go==='function'){ var goGC=go; go=function(){ var r=goGC.apply(this, arguments); send(true); return r; }; }
+})();
+</script>
 <script>
 (function(){
   var counter=document.getElementById('me-visit-total');

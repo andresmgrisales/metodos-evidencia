@@ -125,3 +125,11 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - Cifras provisionales: la inflación de 2026 es la anual a noviembre (6,62 %) y el aumento de 2027 es el acuerdo (10,1 %). Deben actualizarse en enero de 2027 con el IPC de diciembre y el decreto.
 - En celular, los gráficos se deslizan de lado y empiezan mostrando los años más recientes.
 - Propuesta solicitada por el editor el 16 de diciembre de 2026. Se publica cuando él apruebe el cambio.
+
+### Analítica · conteo de visitas por sección y por experimento · 16 de diciembre de 2026
+
+- Antes, GoatCounter registraba todo lo que ocurría dentro de `index.html` como una visita a Inicio, porque usa la dirección canónica de la página, y los cambios de sección desde el menú no se contaban.
+- Ahora el conteo automático está apagado (`no_onload`) y un script pequeño registra cada vista con su ruta: Inicio (`/metodos-evidencia/`), cada sección (`?seccion=radar`, `?seccion=analisis`, `?seccion=laboratorio`, `?seccion=recursos`) y cada experimento (`?seccion=laboratorio&experimento=salario`, etc.).
+- Al cambiar de sección dentro del sitio, el origen de la visita queda como el propio sitio, para que esas vistas no se atribuyan a la red social de llegada. Las etiquetas `utm_campaign` se siguen registrando.
+- Las páginas de artículos y análisis no cambian: ya se contaban por separado.
+- Ajuste aprobado por el editor el 16 de diciembre de 2026.
