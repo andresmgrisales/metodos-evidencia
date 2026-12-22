@@ -133,3 +133,12 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - Al cambiar de sección dentro del sitio, el origen de la visita queda como el propio sitio, para que esas vistas no se atribuyan a la red social de llegada. Las etiquetas `utm_campaign` se siguen registrando.
 - Las páginas de artículos y análisis no cambian: ya se contaban por separado.
 - Ajuste aprobado por el editor el 16 de diciembre de 2026.
+
+### Experimenta · Experimento #005: «¿Hasta qué mes le dura el aumento?» · 22 de diciembre de 2026
+
+- El simulador estima cuándo la inflación consume la ganancia de poder de compra: meses = 12 × ln[(1 + aumento) ÷ (1 + inflación pasada)] ÷ ln(1 + inflación supuesta). El punto de comparación es enero del año anterior, y supone precios que suben a ritmo constante.
+- La inflación supuesta para 2027 parte de la de 2026 (6,62 % anual a noviembre) y se puede cambiar. Con el mínimo de 2027 (+10,1 %) el resultado es de unos 6 meses, hasta comienzos de julio; con auxilio de transporte, de casi 8.
+- Auxilio de transporte opcional: $200.000 (2025), $249.095 (2026) y $294.254 (2027, acuerdo pendiente de decreto). Solo se suma hasta dos salarios mínimos.
+- Botones para compartir por WhatsApp o copiar el texto. El mensaje no incluye el salario y su enlace lleva `utm_campaign=compartido005`.
+- En enero de 2027 hay que actualizar también el auxilio y la inflación de partida.
+- Propuesta aprobada por el editor el 22 de diciembre de 2026. Se publica cuando él apruebe el cambio.
