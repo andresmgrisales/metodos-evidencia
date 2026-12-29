@@ -150,3 +150,11 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - 2026 y 2027 conservan el asterisco porque la inflación de 2026 sigue siendo la anual a noviembre (6,62 %). Falta actualizarla en enero de 2027 con el IPC de diciembre.
 - Fuentes: Decreto 1985 en el SISJUR de la Alcaldía de Bogotá y Decreto 1986 en el texto publicado por Valora Analitik.
 - Propuesta preparada el 29 de diciembre de 2026. Se publica cuando el editor apruebe el cambio.
+
+### Radar científico · Bloque «Matemáticas en corto» · 29 de diciembre de 2026
+
+- Bloque nuevo al final de Radar científico para entradas breves de tres tipos: actualidad, historia y curiosidad. El menú no cambia. Las entradas están en la carpeta `en-corto/`.
+- Primera entrada (curiosidad): «¿Cuántas personas se necesitan para que dos cumplan años el mismo día?», con simulador. Supone 365 días igual de probables y personas sin relación entre sí. Referencia: Diaconis y Mosteller (1989), DOI 10.1080/01621459.1989.10478847.
+- «Destacados de la semana» muestra tres publicaciones: la Lectura 04, el Análisis 04 y esta entrada.
+- Plan editorial: las seis primeras entradas rotan entre los tres tipos, una cada dos semanas; después se decide con las visitas. Las de actualidad necesitan una fuente primaria, aunque no haya un artículo publicado.
+- Muestra vista por el editor el 29 de diciembre de 2026. Se publica cuando él apruebe el cambio.
