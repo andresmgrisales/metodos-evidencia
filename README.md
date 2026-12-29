@@ -142,3 +142,11 @@ Si cambian los nombres o el orden del menú, el cambio se hace en `navItems` de 
 - Botones para compartir por WhatsApp o copiar el texto. El mensaje no incluye el salario y su enlace lleva `utm_campaign=compartido005`.
 - En enero de 2027 hay que actualizar también el auxilio y la inflación de partida.
 - Propuesta aprobada por el editor el 22 de diciembre de 2026. Se publica cuando él apruebe el cambio.
+
+### Experimenta · Experimento #005: cifras oficiales de 2027 · 29 de diciembre de 2026
+
+- El salario mínimo de 2027 ($1.927.746, +10,1 %) y el auxilio de transporte ($294.254) pasan de «acuerdo, pendiente de decreto» a oficiales: Decreto 1985 de 2026, del 23 de diciembre, y Decreto 1986 de 2026. Ambos rigen desde el 1 de enero de 2027. Los valores no cambian.
+- La barra del aumento de 2027 deja el color claro de cifra provisional. El auxilio de 2027 deja el asterisco.
+- 2026 y 2027 conservan el asterisco porque la inflación de 2026 sigue siendo la anual a noviembre (6,62 %). Falta actualizarla en enero de 2027 con el IPC de diciembre.
+- Fuentes: Decreto 1985 en el SISJUR de la Alcaldía de Bogotá y Decreto 1986 en el texto publicado por Valora Analitik.
+- Propuesta preparada el 29 de diciembre de 2026. Se publica cuando el editor apruebe el cambio.
