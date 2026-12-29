@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="https://andresmgrisales.github.io/metodos-evidencia/en-corto/cumpleanos-compartidos.html">
+<!-- Vista previa al compartir (Open Graph) -->
+<meta property="og:description" content="Con solo 23 personas ya es más probable que haya una coincidencia a que no la haya. Compruébelo con un simulador.">
+<meta property="og:url" content="https://andresmgrisales.github.io/metodos-evidencia/en-corto/cumpleanos-compartidos.html">
+<meta property="og:site_name" content="Métodos &amp; Evidencia">
+<meta property="og:locale" content="es_CO">
+<meta property="og:image" content="https://andresmgrisales.github.io/metodos-evidencia/img/og-metodos-evidencia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Métodos &amp; Evidencia · Estadística, ciencia de datos y métodos de investigación">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Con solo 23 personas ya es más probable que haya una coincidencia a que no la haya. Compruébelo con un simulador."><meta property="og:type" content="article"><meta property="og:title" content="¿Cuántas personas se necesitan para que dos cumplan años el mismo día?"><title>¿Cuántas personas se necesitan para que dos cumplan años el mismo día? · Métodos &amp; Evidencia</title><link rel="stylesheet" href="../css/marco.css">
+<style>
+:root{--ink:#12233a;--muted:#53667d;--teal:#08716f;--line:#e1e7ef;--light:#f5f7fb}*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:860px;margin:auto;padding:24px clamp(16px,4vw,40px) 48px}a{color:var(--teal);overflow-wrap:anywhere}header{border-bottom:1px solid var(--line);padding-bottom:24px}h1{font-size:clamp(28px,5vw,43px);line-height:1.15;letter-spacing:-1px;margin:14px 0}h2{font-size:22px;line-height:1.3;margin-top:30px}p{margin:12px 0}.tag{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase}.note{padding:13px 16px;background:#edf6f4;border-left:4px solid var(--teal);border-radius:6px;color:#26475b}.preview{font-size:12px;font-weight:700;color:#765d32;background:#fbf6ed;padding:10px 14px;border-radius:8px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.metric strong{display:block;color:var(--teal);font-size:26px;line-height:1.2}.metric span{font-size:13px;color:var(--muted)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.panel{background:white;border:1px solid var(--line);padding:16px;border-radius:12px}.panel strong{color:var(--teal)}.sources{font-size:14px}.sources li{margin:10px 0}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font-size:12px}@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}}
+.matrix{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+.matrix th,.matrix td{border:1px solid #dbe6ee;padding:10px 12px;text-align:center;vertical-align:middle}
+.matrix thead th{background:#eef6f5;color:#0b5c5a}
+.matrix tbody th{background:#f6f9fc;text-align:left}
+.matrix strong{font-size:18px}
+.editorial{border-left:4px solid #0b8c89;background:#f1faf8;padding:12px 16px;border-radius:8px}
+.chartbox{margin:18px 0 8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px}.chartbox svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}.chartbox figcaption{font-size:12px;line-height:1.5;color:var(--muted);margin-top:6px}
+
+.ec-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:24px 0}
+.ec-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ec-row label{font-weight:700}.ec-row strong{font-size:24px;white-space:nowrap}
+.ec-box input[type=range]{width:100%;height:32px;accent-color:var(--teal)}
+.ec-p{font-size:clamp(38px,9vw,56px);font-weight:800;line-height:1.1;color:var(--teal);margin:14px 0 0}
+.ec-box svg{display:block;width:100%;height:auto;margin:14px 0}
+.ec-btn{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 18px;min-height:46px;cursor:pointer}.ec-btn:focus-visible{outline:3px solid #8fc7c4;outline-offset:2px}
+.ec-dias{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.ec-dias span{font-size:13px;padding:4px 8px;border-radius:7px;background:#eef2f6}.ec-dias .igual{background:#f3d9ad;color:#5c3a0a;font-weight:800}
+.ec-small{font-size:13px;color:var(--muted)}
+</style></head><body>
+<a class="mx-skip" href="#contenido">Saltar al contenido principal</a>
+<div class="mx-shell">
+<aside class="mx-sidebar" aria-label="Navegación principal">
+ <a class="mx-brand" href="../index.html"><span class="mx-symbol" aria-hidden="true">M<span>·</span></span><span><span class="mx-brand-title">Métodos &amp;<br>Evidencia</span><span class="mx-brand-sub">Estadística, ciencia de datos y métodos de investigación</span></span></a>
+ <div class="mx-kicker">EXPLORAR</div>
+ <nav class="mx-menu" aria-label="Secciones">
+  <a href="../index.html"><span class="ic" aria-hidden="true">⌂</span><span>Inicio</span></a>
+  <a href="../index.html?seccion=radar" class="active" aria-current="true"><span class="ic" aria-hidden="true">◉</span><span>Radar científico</span></a>
+  <a href="../index.html?seccion=analisis"><span class="ic" aria-hidden="true">▥</span><span>Datos bajo análisis</span></a>
+  <a href="../index.html?seccion=laboratorio"><span class="ic" aria-hidden="true">◫</span><span>Experimenta</span></a>
+  <a href="../index.html?seccion=recursos"><span class="ic" aria-hidden="true">✉︎</span><span>Contacto</span></a>
+ </nav>
+ <div class="mx-sidebar-bottom"><strong>Una iniciativa académica</strong>Estadística aplicada · Investigación · NLP · Inteligencia artificial.</div>
+</aside>
+<div class="mx-main"><div class="mx-container">
+<div class="mx-back-wrap"><a class="mx-back" href="../index.html?seccion=radar">← Volver a Radar científico</a></div>
+<main id="contenido">
+<header><div class="tag">Matemáticas en corto · Curiosidad</div><h1>¿Cuántas personas se necesitan para que dos cumplan años el mismo día?</h1><p>Muchas menos de las que se suele pensar: con <strong>23 personas</strong> ya es más probable que haya una coincidencia a que no la haya.</p></header>
+<div class="ec-box">
+<div class="ec-row"><label for="n">Personas en el grupo</label><strong id="nv">23</strong></div>
+<input type="range" id="n" min="2" max="80" value="23">
+<div aria-live="polite"><p class="ec-p" id="p">50,7 %</p><p id="pd" style="margin-top:2px"></p></div>
+<svg id="g" viewBox="0 0 600 230" role="img" aria-label="Probabilidad de coincidencia según el número de personas: 11,7 % con 10, 50,7 % con 23 y 97,0 % con 50"></svg>
+<button type="button" class="ec-btn" id="b">Probar con un grupo al azar</button>
+<div aria-live="polite"><p id="r"></p></div><div class="ec-dias" id="d"></div><p class="ec-small" id="c"></p>
+</div>
+<h2>¿Por qué tan pocas?</h2>
+<p>Solemos pensar en que alguien cumpla años el mismo día <em>que yo</em>. Para eso, 23 personas son muy pocas. Pero la pregunta es si coinciden <strong>dos personas cualesquiera</strong>, y en un grupo de 23 hay 253 parejas posibles. Cada pareja es una oportunidad de coincidir.</p>
+<h2>¿Cómo se calcula?</h2>
+<p>Es más fácil calcular lo contrario: que nadie coincida. La segunda persona tiene 364 días libres de 365; la tercera, 363; y así hasta la número 23. Al multiplicar esas fracciones resulta 49,3 %. Lo que falta para el 100 % es la probabilidad de que haya al menos una coincidencia: 50,7 %.</p>
+<h2>¿Para qué sirve saberlo?</h2>
+<p>Para desconfiar un poco de las «coincidencias increíbles». Cuando hay muchas parejas posibles, que alguna coincida es lo esperable, aunque una coincidencia concreta sea muy rara.</p>
+<p class="note"><strong>Lo que supone el cálculo.</strong> Años de 365 días, todos igual de probables, y personas sin relación entre sí (no gemelos). En la realidad nacen más personas en unas fechas que en otras, y eso hace la coincidencia un poco más probable, no menos.</p>
+<h2>Para leer más</h2>
+<p>Diaconis, P. y Mosteller, F. (1989). Methods for Studying Coincidences. <em>Journal of the American Statistical Association</em>, 84(408), 853–861. <a href="https://doi.org/10.1080/01621459.1989.10478847" target="_blank" rel="noopener">doi.org/10.1080/01621459.1989.10478847 ↗</a></p>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],L=[31,28,31,30,31,30,31,31,30,31,30,31],hechos=0,con=0;
+ function P(n){var q=1;for(var i=1;i<n;i++)q*=(365-i)/365;return 1-q}
+ function f(x){var v=x*100;return v>99.9?'más de 99,9 %':v.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' %'}
+ var X=function(n){return 46+(n-2)/78*540},Y=function(p){return 196-p*176};
+ function pinta(){var n=+$('n').value,p=P(n),s='',k;$('nv').textContent=n;$('p').textContent=f(p);
+  $('pd').textContent='de probabilidad de que al menos dos cumplan años el mismo día. Parejas posibles: '+(n*(n-1)/2).toLocaleString('es-CO')+'.';
+  [0,.5,1].forEach(function(v){s+='<line x1="46" x2="586" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#dfe6ee"'+(v==.5?' stroke-dasharray="5 4"':'')+'/><text x="40" y="'+(Y(v)+5)+'" text-anchor="end" font-size="15" fill="#53667d">'+v*100+'%</text>'});
+  [10,23,50,80].forEach(function(v){s+='<text x="'+X(v)+'" y="219" text-anchor="middle" font-size="15" fill="#53667d">'+v+'</text>'});
+  var a='';for(k=2;k<=80;k++)a+=(k>2?'L':'M')+X(k).toFixed(1)+' '+Y(P(k)).toFixed(1);
+  s+='<path d="'+a+'" fill="none" stroke="#08716f" stroke-width="4"/><circle cx="'+X(n)+'" cy="'+Y(p)+'" r="8" fill="#c58a2b" stroke="#fff" stroke-width="3"/>';$('g').innerHTML=s}
+ function fecha(d){var m=0;while(d>=L[m]){d-=L[m];m++}return (d+1)+' '+M[m]}
+ function prueba(){var n=+$('n').value,a=[],z={},i;for(i=0;i<n;i++){var d=Math.floor(Math.random()*365);a.push(d);z[d]=(z[d]||0)+1}
+  a.sort(function(x,y){return x-y});var rep=Object.keys(z).filter(function(d){return z[d]>1});hechos++;if(rep.length)con++;
+  $('r').innerHTML=rep.length?'<strong>Hubo coincidencia:</strong> '+rep.map(function(d){return fecha(+d)}).join(', ')+'.':'<strong>Esta vez nadie coincidió.</strong> Pruebe otra vez.';
+  $('d').innerHTML=a.map(function(d){return '<span'+(z[d]>1?' class="igual"':'')+'>'+fecha(d)+'</span>'}).join('');
+  $('c').textContent='Grupos probados con '+n+' personas: '+hechos+'. Con coincidencia: '+con+'.'}
+ $('n').addEventListener('input',function(){hechos=con=0;$('r').textContent=$('c').textContent='';$('d').innerHTML='';pinta()});$('b').addEventListener('click',prueba);pinta();
+})();
+</script>
+</main><!-- GoatCounter: un registro por carga de pagina; la consulta publica de TOTAL no registra visitas adicionales. -->
+<div class="mx-back-wrap mx-back-end"><a class="mx-back" href="../index.html?seccion=radar">← Volver a Radar científico</a></div>
+<div class="mx-footer" role="contentinfo"><span>© 2026 <strong>Métodos &amp; Evidencia</strong> · Andrés Mauricio Grisales Aguirre · Edición académica</span>
+<nav class="mx-social" aria-label="Perfiles y contacto">
+<a href="https://orcid.org/0000-0002-4385-4474" target="_blank" rel="noopener noreferrer">ORCID</a>
+<a href="https://scholar.google.com/citations?hl=en&amp;sortby=pubdate&amp;user=-urmP7EAAAAJ&amp;view_op=list_works" target="_blank" rel="noopener noreferrer">Scholar</a>
+<a href="https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0001436256" target="_blank" rel="noopener noreferrer">CvLAC</a>
+<a href="https://github.com/andresmgrisales" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="mailto:andresmgrisales@gmail.com">Correo</a>
+</nav>
+<div class="mx-visits" aria-label="Visitas registradas en Métodos y Evidencia"><span>◉ Visitas al sitio</span><strong id="me-visit-total" aria-live="polite" title="Total acumulado del sitio. Las cifras pueden tardar en actualizarse.">—</strong></div></div>
+</div></div>
+</div>
+<script data-goatcounter="https://metodos-evidencia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var counter=document.getElementById('me-visit-total');
+  if(!counter) return;
+  fetch('https://metodos-evidencia.goatcounter.com/counter/TOTAL.json')
+    .then(function(response){if(!response.ok) throw new Error('Conteo publico no disponible');return response.json();})
+    .then(function(data){
+      if(data && (typeof data.count==='string'||typeof data.count==='number')){
+        counter.textContent=String(data.count);
+      }
+    })
+    .catch(function(){
+      counter.title='Activa el conteo publico en Settings de GoatCounter o verifica si el navegador bloquea la consulta.';
+    });
+})();
+</script>
+</body></html>
